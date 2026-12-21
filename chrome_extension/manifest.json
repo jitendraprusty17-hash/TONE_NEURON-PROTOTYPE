@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Tone Neuron — Gmail Communication Assistant (Demo)",
+  "version": "0.9.0",
+  "description": "Detects risky tone in Gmail compose windows, suggests professional rewrites, and notifies the Neuro mascot.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tone Neuron Assistant"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*", "http://127.0.0.1:8000/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

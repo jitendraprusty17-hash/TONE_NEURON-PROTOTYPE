@@ -1,0 +1,98 @@
+{
+  "analyses": [],
+  "decisions": [],
+  "sent_emails": [
+    {
+      "id": "email-seed-1",
+      "recipient": "Prof. Meera Nair (Advisor)",
+      "recipient_email": "m.nair@university.edu",
+      "subject": "Weekly Research Progress Summary",
+      "body": "Hello Prof. Nair,\n\nI have uploaded the updated evaluation metrics for this week. Please let me know if you have any feedback before Friday's lab meeting.\n\nBest regards,\nAlex",
+      "risk_score": 8,
+      "risk_level": "low",
+      "delivery_type": "simulated",
+      "timestamp": "2026-12-21T09:30:00Z"
+    }
+  ],
+  "meeting_transcript": [],
+  "persona_profiles": [
+    {
+      "id": "professor",
+      "name": "Academic Professor",
+      "role": "Professor",
+      "verbosity": "detailed",
+      "formality": "formal",
+      "directness": "diplomatic",
+      "structure": "context-first",
+      "culture": "India",
+      "notes": "Respectful salutation, clear academic context, polite request."
+    },
+    {
+      "id": "manager",
+      "name": "Engineering Manager",
+      "role": "Manager",
+      "verbosity": "concise",
+      "formality": "formal",
+      "directness": "direct",
+      "structure": "action-first",
+      "culture": "United States",
+      "notes": "Lead with the outcome, state timeline clearly, keep it brief."
+    },
+    {
+      "id": "colleague",
+      "name": "Team Colleague",
+      "role": "Colleague",
+      "verbosity": "concise",
+      "formality": "informal",
+      "directness": "diplomatic",
+      "structure": "collaborative",
+      "culture": "United Kingdom",
+      "notes": "Warm, collaborative, avoids blame, invites input."
+    },
+    {
+      "id": "intl_client",
+      "name": "International Client (Tokyo)",
+      "role": "International Client",
+      "verbosity": "detailed",
+      "formality": "formal",
+      "directness": "diplomatic",
+      "structure": "context-first",
+      "culture": "Japan",
+      "notes": "High-context politeness, preserves harmony, avoids abrupt imperatives."
+    }
+  ],
+  "active_persona_id": "professor",
+  "active_culture": "United States",
+  "culture_override": null,
+  "coach": {
+    "score": 74,
+    "xp": 120,
+    "streak_days": 5,
+    "rewrites_applied": 0,
+    "high_risk_prevented": 0,
+    "messages_analyzed": 0,
+    "mistakes": {
+      "Excessive directness": 2,
+      "Urgency pressure": 1,
+      "Ambiguous deadline": 1,
+      "Blame / accusation": 0,
+      "Sarcasm": 0,
+      "Unprofessional wording": 0
+    },
+    "completed_exercises": [],
+    "history": [
+      {
+        "label": "Session Start",
+        "score": 74,
+        "timestamp": "2026-12-21T09:00:00Z"
+      }
+    ]
+  },
+  "mascot": {
+    "state": "idle",
+    "message": "Demo reset! Ready for a fresh presentation.",
+    "risk_level": "low",
+    "updated_at": "2026-12-21T16:57:34Z"
+  },
+  "pipeline_events": []
+}

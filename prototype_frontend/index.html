@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tone Neuron — Faculty Demo Prototype</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark">TN</div>
+        <div>
+          <div class="brand-name">Tone Neuron</div>
+          <div class="brand-tag">DEMO MODE · Simulated AI</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-view="overview"><span>1. Overview</span></button>
+        <button class="nav-item" data-view="analyzer"><span>2. Communication Analyzer</span></button>
+        <button class="nav-item" data-view="email"><span>3. Email Assistant</span></button>
+        <button class="nav-item" data-view="meeting"><span>4. Meeting Assistant</span></button>
+        <button class="nav-item" data-view="culture"><span>5. Cultural Intelligence</span></button>
+        <button class="nav-item" data-view="persona"><span>6. TonePersona</span></button>
+        <button class="nav-item" data-view="coach"><span>7. Communication Coach</span></button>
+        <button class="nav-item" data-view="analytics"><span>8. Analytics</span></button>
+        <button class="nav-item" data-view="settings"><span>9. Settings</span></button>
+        <div class="nav-divider"></div>
+        <button class="nav-item accent" data-view="architecture"><span>System Architecture</span></button>
+        <button class="nav-item accent" data-view="presentation"><span>Presentation Mode</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mascot-mini" id="mascot-mini">
+          <div class="mascot-dot" id="mascot-dot"></div>
+          <div>
+            <div class="mascot-mini-title">Neuro Mascot: <strong id="mascot-state-label">idle</strong></div>
+            <div class="mascot-mini-msg" id="mascot-msg-label">Ready to assist.</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-title">Overview</h1>
+          <span class="badge badge-demo">Rule-Based Demo Engine · Offline Ready</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="theme-toggle" title="Toggle Dark/Light Theme">Theme: Dark</button>
+          <button class="btn btn-primary" id="start-presentation-btn">Start Faculty Demo</button>
+          <button class="btn btn-ghost" id="auth-btn">Demo Sign-In</button>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <!-- 1. OVERVIEW -->
+        <section class="view active" id="view-overview">
+          <div class="grid-4" id="overview-kpis"></div>
+          <div class="grid-2 mt-16">
+            <div class="card">
+              <div class="card-head">
+                <h3>Communication Score Trend</h3>
+                <span class="muted">Session-derived</span>
+              </div>
+              <div id="overview-chart" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3>Recent Analyses</h3>
+                <button class="btn btn-sm btn-ghost" data-jump="analyzer">Open Analyzer</button>
+              </div>
+              <div id="overview-recent" class="list-stack"></div>
+            </div>
+          </div>
+          <div class="card mt-16">
+            <div class="card-head">
+              <h3>Quick Launch Prototype Modules</h3>
+              <span class="muted">Detect · Protect · Coach</span>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-tile" data-jump="analyzer"><strong>Analyze Custom Text</strong><span>Detect rudeness, sarcasm, directness &amp; risk</span></button>
+              <button class="quick-tile" data-jump="email"><strong>Email Simulator</strong><span>Test send-time protection &amp; rewrites</span></button>
+              <button class="quick-tile" data-jump="meeting"><strong>Meeting Assistant</strong><span>Private real-time coaching whispers</span></button>
+              <button class="quick-tile" data-jump="architecture"><strong>Interactive Architecture</strong><span>Watch live pipeline stages light up</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. COMMUNICATION ANALYZER -->
+        <section class="view" id="view-analyzer">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>Message Input (Detect &amp; Protect)</h3>
+                <div class="row-gap">
+                  <select id="analyzer-culture" aria-label="Cultural Context"></select>
+                  <select id="analyzer-persona" aria-label="TonePersona"></select>
+                </div>
+              </div>
+              <textarea id="analyzer-input" rows="5" placeholder="Type or paste any message to analyze tone, cultural context, and risk..."></textarea>
+              <div class="row-between mt-12">
+                <div class="row-gap">
+                  <button class="btn btn-primary" id="analyzer-run">Analyze Message</button>
+                  <button class="btn btn-ghost" id="analyzer-sample">Load Risky Sample</button>
+                </div>
+                <span class="muted" id="analyzer-engine-note">Simulated Rule-Based Engine</span>
+              </div>
+              <div class="mt-16">
+                <h4>Highlighted Problematic Phrases</h4>
+                <div id="analyzer-highlights" class="highlight-box">Enter text and click Analyze Message.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Detection &amp; Risk Assessment</h3>
+                <span id="analyzer-risk-badge" class="badge">Ready</span>
+              </div>
+              <div class="metrics-row">
+                <div class="mini-stat"><span>Risk Score</span><strong id="analyzer-score">0 / 100</strong></div>
+                <div class="mini-stat"><span>Tone</span><strong id="analyzer-tone">—</strong></div>
+                <div class="mini-stat"><span>Emotion</span><strong id="analyzer-emotion">—</strong></div>
+                <div class="mini-stat"><span>Formality</span><strong id="analyzer-formality">—</strong></div>
+              </div>
+              <div class="mt-12">
+                <h4>Detected Issues &amp; Explanations</h4>
+                <ul id="analyzer-explanations" class="bullet-list"></ul>
+              </div>
+              <div class="mt-12">
+                <h4>Suggested Rewrites</h4>
+                <div class="tabs" id="rewrite-tabs">
+                  <button class="tab active" data-mode="Professional">Professional</button>
+                  <button class="tab" data-mode="Friendly">Friendly</button>
+                  <button class="tab" data-mode="Diplomatic">Diplomatic</button>
+                  <button class="tab" data-mode="Direct">Direct</button>
+                  <button class="tab" data-mode="Persona">TonePersona</button>
+                </div>
+                <div id="analyzer-rewrite-text" class="rewrite-box">Suggested rewrite will appear here.</div>
+                <div class="row-gap mt-12" id="protect-actions">
+                  <button class="btn btn-primary" id="btn-apply-rewrite">Apply Suggested Rewrite</button>
+                  <button class="btn btn-ghost" id="btn-edit-manual">Edit Manually</button>
+                  <button class="btn btn-warn" id="btn-send-anyway">Send Anyway</button>
+                  <button class="btn btn-ghost" id="btn-cancel-send">Cancel Sending</button>
+                </div>
+                <div id="protect-status" class="muted mt-8"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. EMAIL ASSISTANT -->
+        <section class="view" id="view-email">
+          <div class="banner-info">Local Gmail-Style Email Simulator (Offline Demo) — Simulated delivery only; no external emails are sent.</div>
+          <div class="grid-2 mt-12">
+            <div class="card">
+              <div class="card-head">
+                <h3>Compose Email</h3>
+                <button class="btn btn-sm btn-ghost" id="email-load-risky">Load Professor Scenario</button>
+              </div>
+              <label class="field-label">Recipient
+                <select id="email-recipient">
+                  <option value="Prof. Meera Nair|m.nair@university.edu|India">Prof. Meera Nair (m.nair@university.edu)</option>
+                  <option value="Kenji Sato|k.sato@tokyo-client.jp|Japan">Kenji Sato (k.sato@tokyo-client.jp)</option>
+                  <option value="Hannah Weber|h.weber@berlin-tech.de|Germany">Hannah Weber (h.weber@berlin-tech.de)</option>
+                  <option value="Jordan Lee|j.lee@acme.com|United States">Jordan Lee (j.lee@acme.com)</option>
+                </select>
+              </label>
+              <label class="field-label">Subject
+                <input id="email-subject" type="text" value="Project Update &amp; Review">
+              </label>
+              <label class="field-label">Message
+                <textarea id="email-body" rows="6" placeholder="Write your email..."></textarea>
+              </label>
+              <div class="row-gap mt-12">
+                <button class="btn btn-ghost" id="email-analyze-btn">Analyze Tone</button>
+                <button class="btn btn-primary" id="email-send-btn">Send Email (Protected)</button>
+              </div>
+              <div id="email-protect-gate" class="protect-gate hidden mt-12">
+                <div id="email-protect-title" class="gate-title"></div>
+                <p id="email-protect-reason"></p>
+                <div class="rewrite-box" id="email-protect-suggestion"></div>
+                <div class="row-gap mt-8">
+                  <button class="btn btn-primary" id="email-apply-rewrite">Apply Suggested Rewrite</button>
+                  <button class="btn btn-ghost" id="email-edit-manual">Edit Manually</button>
+                  <button class="btn btn-warn" id="email-send-anyway">Send Anyway</button>
+                  <button class="btn btn-ghost" id="email-cancel-send">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Simulated Sent Folder</h3>
+                <span class="badge">Local Simulator</span>
+              </div>
+              <div id="email-sent-list" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. MEETING ASSISTANT -->
+        <section class="view" id="view-meeting">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>Live Meeting Room (Demo)</h3>
+                <button class="btn btn-sm btn-ghost" id="meeting-clear-btn">Clear Transcript</button>
+              </div>
+              <div class="participants-grid" id="meeting-participants"></div>
+              <div class="mt-12">
+                <h4>Simulate Spoken Input</h4>
+                <div class="row-gap mt-8">
+                  <select id="meeting-scenario-select"></select>
+                  <button class="btn btn-ghost" id="meeting-load-scenario">Load Scenario</button>
+                </div>
+                <div class="row-gap mt-8">
+                  <input id="meeting-input" type="text" placeholder="Type what you are about to say in the meeting...">
+                  <button class="btn btn-primary" id="meeting-send-btn">Speak</button>
+                  <button class="btn btn-ghost" id="meeting-mic-btn" title="Optional Web Speech API Mic">Mic</button>
+                </div>
+                <div id="meeting-mic-status" class="muted mt-4"></div>
+              </div>
+              <div class="mt-16">
+                <h4>Private Coaching Whisper (Non-Blocking)</h4>
+                <div id="meeting-whisper" class="whisper-box">Speak or trigger a scenario to receive private, non-interrupting coaching.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Transcript &amp; Meeting Summary</h3>
+                <span id="meeting-avg-risk" class="badge">Avg Risk: 0</span>
+              </div>
+              <div id="meeting-transcript" class="transcript-list"></div>
+              <div id="meeting-summary" class="summary-box mt-12"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. CULTURAL INTELLIGENCE -->
+        <section class="view" id="view-culture">
+          <div class="banner-info">Cultural profiles provide optional contextual guidance—never fixed stereotypes. Individual preferences always override cultural defaults.</div>
+          <div class="grid-2 mt-12">
+            <div class="card">
+              <div class="card-head">
+                <h3>Select Cultural Context</h3>
+                <span id="culture-active-badge" class="badge">United States</span>
+              </div>
+              <div class="culture-pills" id="culture-pills"></div>
+              <div id="culture-details" class="mt-16"></div>
+              <div class="mt-16 override-box">
+                <h4>Individual Preference Override</h4>
+                <div class="grid-2 mt-8">
+                  <label class="field-label">Directness
+                    <select id="override-directness">
+                      <option value="">Use Cultural Default</option>
+                      <option value="diplomatic">Diplomatic</option>
+                      <option value="direct">Direct</option>
+                    </select>
+                  </label>
+                  <label class="field-label">Formality
+                    <select id="override-formality">
+                      <option value="">Use Cultural Default</option>
+                      <option value="formal">Formal</option>
+                      <option value="informal">Informal</option>
+                    </select>
+                  </label>
+                </div>
+                <button class="btn btn-primary mt-8" id="save-culture-btn">Save Cultural &amp; Override Settings</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Context-Sensitive Rewrite Preview</h3>
+              </div>
+              <textarea id="culture-test-input" rows="4">Can you send me the figures by EOD?</textarea>
+              <button class="btn btn-primary mt-8" id="culture-test-btn">Adapt to Selected Culture</button>
+              <div id="culture-test-output" class="rewrite-box mt-12">Click "Adapt to Selected Culture" to preview.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. TONEPERSONA -->
+        <section class="view" id="view-persona">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>Recipient Personas</h3>
+              </div>
+              <div id="persona-list" class="list-stack"></div>
+              <div class="mt-16">
+                <h4>Create Custom Persona</h4>
+                <div class="grid-2 mt-8">
+                  <input id="new-persona-name" type="text" placeholder="Persona Name (e.g. Thesis Reviewer)">
+                  <input id="new-persona-role" type="text" placeholder="Role (Professor/Manager/Client)">
+                  <select id="new-persona-verbosity"><option value="concise">Concise</option><option value="detailed">Detailed</option></select>
+                  <select id="new-persona-formality"><option value="formal">Formal</option><option value="informal">Informal</option></select>
+                  <select id="new-persona-directness"><option value="diplomatic">Diplomatic</option><option value="direct">Direct</option></select>
+                  <select id="new-persona-culture">
+                    <option>United States</option><option>India</option><option>United Kingdom</option>
+                    <option>Japan</option><option>Germany</option><option>France</option><option>South Korea</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary mt-8" id="create-persona-btn">Save Persona</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Compare Adaptive Rewrites Across Roles</h3>
+              </div>
+              <textarea id="persona-compare-input" rows="3">You clearly didn't understand the instructions. Fix this immediately.</textarea>
+              <button class="btn btn-primary mt-8" id="persona-compare-btn">Compare All Personas</button>
+              <div id="persona-compare-results" class="list-stack mt-12"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. COMMUNICATION COACH -->
+        <section class="view" id="view-coach">
+          <div class="grid-4" id="coach-kpis"></div>
+          <div class="grid-2 mt-16">
+            <div class="card">
+              <div class="card-head"><h3>Interactive Exercises</h3><span class="muted">Earn +25 XP</span></div>
+              <div id="coach-exercises" class="list-stack"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Personalized Recommendations &amp; Daily Tips</h3></div>
+              <ul id="coach-recommendations" class="bullet-list"></ul>
+              <h4 class="mt-16">Daily Communication Tips</h4>
+              <ul id="coach-tips" class="bullet-list"></ul>
+              <h4 class="mt-16">Cultural Etiquette Lessons</h4>
+              <div id="coach-lessons" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. ANALYTICS -->
+        <section class="view" id="view-analytics">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><h3>Detected Communication Mistakes</h3><span class="muted">Live session counts</span></div>
+              <div id="analytics-mistakes-chart" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Score Improvement History</h3><span class="muted">Live session trajectory</span></div>
+              <div id="analytics-history-chart" class="chart-box"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. SETTINGS -->
+        <section class="view" id="view-settings">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><h3>Demo Environment &amp; Controls</h3></div>
+              <div id="settings-health" class="list-stack"></div>
+              <div class="row-gap mt-16">
+                <button class="btn btn-warn" id="reset-demo-btn">Reset Demo State</button>
+                <button class="btn btn-ghost" id="settings-refresh-btn">Refresh Health</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Demo Account</h3></div>
+              <p class="muted">Isolated demo account for faculty walkthroughs. Production authentication remains untouched.</p>
+              <div class="rewrite-box mt-8">
+                Email: <code>demo@toneneuron.edu</code><br>
+                Password: <code>faculty2026</code>
+              </div>
+              <div id="settings-auth-status" class="mt-12"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SYSTEM ARCHITECTURE -->
+        <section class="view" id="view-architecture">
+          <div class="card">
+            <div class="card-head">
+              <h3>Interactive Processing Pipeline</h3>
+              <button class="btn btn-sm btn-primary" id="arch-trigger-btn">Run Live Trace</button>
+            </div>
+            <div class="pipeline-flow" id="pipeline-flow"></div>
+          </div>
+          <div class="grid-3 mt-16">
+            <div class="card"><h4>Frontend Architecture</h4><p class="muted">Active Prototype: Modular HTML5/CSS3/ES6 SaaS Dashboard served locally. Planned Production: React + Vite SPA.</p></div>
+            <div class="card"><h4>Backend Architecture</h4><p class="muted">Active Prototype: FastAPI + Uvicorn + WebSockets on port 8000 with <code>DEMO_MODE=true</code>.</p></div>
+            <div class="card"><h4>ML Intelligence Service</h4><p class="muted">Active Prototype: Deterministic rule-based engine (simulated ML). Planned Production: Pretrained transformer service.</p></div>
+            <div class="card"><h4>Database &amp; Redis</h4><p class="muted">Active Prototype: Local JSON session fallback when PostgreSQL/Redis are offline. Planned Production: PostgreSQL + Redis.</p></div>
+            <div class="card"><h4>Chrome Extension (MV3)</h4><p class="muted">Active Prototype: Manifest V3 content script in <code>chrome_extension/</code> for Gmail &amp; local simulator.</p></div>
+            <div class="card"><h4>Desktop Mascot</h4><p class="muted">Active Prototype: Floating always-on-top Python companion (<code>mascot/mascot_app.py</code>) synced via WebSocket.</p></div>
+          </div>
+        </section>
+
+        <!-- PRESENTATION MODE -->
+        <section class="view" id="view-presentation">
+          <div class="card presentation-card">
+            <div class="card-head">
+              <div>
+                <span class="badge badge-demo">Faculty Presentation Mode</span>
+                <h2 id="pres-title" class="mt-4">Scenario 1</h2>
+              </div>
+              <div class="row-gap">
+                <button class="btn btn-ghost" id="pres-prev">Previous</button>
+                <button class="btn btn-primary" id="pres-next">Next Scenario</button>
+                <button class="btn btn-ghost" id="pres-fullscreen">Fullscreen</button>
+                <button class="btn btn-warn" id="pres-reset">Reset Demo</button>
+              </div>
+            </div>
+            <ul id="pres-points" class="bullet-list mt-12"></ul>
+            <div class="mt-16">
+              <label class="field-label">Live Scenario Input (editable for custom faculty testing)
+                <textarea id="pres-input" rows="3"></textarea>
+              </label>
+              <div class="row-gap mt-8">
+                <button class="btn btn-primary" id="pres-run-btn">Run Live Analysis &amp; Notify Mascot</button>
+                <button class="btn btn-ghost" id="pres-open-module-btn">Open in Target Module</button>
+              </div>
+            </div>
+            <div id="pres-output" class="mt-16"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
