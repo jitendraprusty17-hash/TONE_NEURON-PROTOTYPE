@@ -256,13 +256,23 @@ em{font-family:Instrument,"Times New Roman",serif;font-weight:400;font-size:1.11
 .primary{color:#fff;background:var(--ink);border-color:var(--ink)}
 .primary:hover:not(:disabled){background:#264666}
 .portrait{position:absolute;left:67%;bottom:-2%;width:min(48vw,75svh);transform:translateX(-50%);user-select:none}
+@media (prefers-reduced-motion:no-preference){
+  .portrait{
+    transform-origin:50% 97%;
+    animation:neuro-sway 6.8s ease-in-out infinite;
+  }
+  @keyframes neuro-sway{
+    0%,100%{transform:translateX(-50%) rotate(-1.65deg)}
+    50%{transform:translateX(-50%) rotate(1.65deg)}
+  }
+}
 .portrait img,.portrait svg{width:100%;height:auto;display:block}
 .portrait svg{position:absolute;inset:0;pointer-events:none}
 .pupil{transform:translate(-19px,5px)}
 .footline{bottom:4.2svh;font-size:clamp(12px,1.03vw,20px);font-weight:480;letter-spacing:.028em;color:var(--muted)}
 .footline a{gap:.45em;font-size:.92em;letter-spacing:0}
 .footline a:hover,.row button:hover,.back:hover{text-decoration:underline;text-underline-offset:.25em}
-#demo{min-height:100svh;display:grid;align-items:center;padding:80px 6vw}
+#demo{min-height:100svh;display:grid;align-items:center;padding:38px 6vw}
 .workspace{width:min(1120px,100%);margin:auto}
 .demo-head,.row{display:flex;align-items:center;justify-content:space-between}
 .demo-head{align-items:baseline;margin-bottom:40px}
@@ -273,11 +283,42 @@ h2{font-size:clamp(40px,4.6vw,74px)}
 .draft,.rewrite{padding:clamp(26px,3.3vw,50px);min-width:0}
 .rewrite{background:#d6e9fc;display:flex;flex-direction:column;align-items:flex-start}
 label,h3{font-size:21px;font-weight:650;letter-spacing:-.04em}
-textarea{resize:vertical;background:transparent;display:block;width:100%;height:145px;min-height:95px;padding:1px 0;border:none;line-height:1.5;margin:24px 0 15px;font-size:19px}
+.scan-field{position:relative;margin:20px 0 12px}
+textarea,#highlights{
+  width:100%;padding:1px 0;border:0;line-height:1.5;font-size:19px;
+  white-space:pre-wrap;overflow-wrap:break-word;margin:0;letter-spacing:normal;
+}
+textarea{resize:vertical;background:transparent;display:block;position:relative;height:112px;min-height:95px}
+#highlights{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:transparent}
+#highlights mark{background:#ffe6bb;color:transparent;border-radius:4px;box-shadow:0 1px #e4a048}
+.scan-field::after{
+  content:"";position:absolute;inset:0 0 auto;height:100%;pointer-events:none;opacity:0;
+  background:linear-gradient(transparent 75%,#478deb2b);border-bottom:2px solid #4186da;
+}
+.scanning .scan-field{overflow:hidden}
+.scanning .scan-field::after{animation:sweep 1.1s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:translateY(-98%);opacity:.7}to{transform:translateY(-2%);opacity:1}}
+.scan-status{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:22px 0 10px}
+#rescan{margin-left:auto;color:#205888;font-size:14px;white-space:nowrap}
+#rescan:disabled{visibility:hidden}
+#rescan:hover{text-decoration:underline}
+.track{height:4px;background:#e5eef7;border-radius:4px;overflow:hidden}
+#bar{height:100%;background:#29806b;transition:width .24s}
+.scanning #bar{background:#407ecd;transition:width .55s ease-out}
+#findings{display:flex;flex-wrap:wrap;gap:7px}
+#findings button{padding:5px 11px;background:#fff0d6;color:#754209;border-radius:20px;margin-top:10px;font-weight:600;font-size:13px}
+#findings button:hover{background:#ffe2af}
+#comparison{padding:12px 16px;border-radius:12px;background:#e2effb;font-weight:600}
+.skeleton{display:none;width:100%;margin-top:32px}
+.scanning .skeleton{display:grid;gap:13px}
+.skeleton i{background:linear-gradient(100deg,#bbd7f3 30%,#eaf5ff 50%,#bbd7f3 70%);background-size:240% 100%;height:14px;border-radius:8px;animation:shimmer 1.25s linear infinite}
+.skeleton i:nth-child(2){width:88%}
+.skeleton i:last-child{width:60%}
+@keyframes shimmer{to{background-position:-240% 0}}
 textarea:focus{outline:0;box-shadow:0 2px 0 #aac6df}
 .small,#privacy{font-size:14px;color:var(--muted)}
 .small button{gap:.3em}
-.feedback{margin-top:25px;border-top:1px solid #dce3ea;padding-top:24px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.feedback{padding-top:18px;min-height:155px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
 .feedback strong{display:block;font-weight:680;margin-bottom:5px}
 .feedback p{color:var(--muted)}
 .modes{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
@@ -285,6 +326,22 @@ textarea:focus{outline:0;box-shadow:0 2px 0 #aac6df}
 .modes [aria-pressed=true],.modes button:hover{background:white;border-color:white}
 #result{font-size:clamp(19px,1.65vw,24px);line-height:1.45;letter-spacing:-.025em;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:30px 0;flex:1}
 #copy{font-size:15px}
+.review-actions{display:flex;flex-wrap:wrap;gap:10px}
+.review-actions .pill{padding:0 1.3em;font-size:15px;margin:0}
+#review p{margin-top:6px;overflow-wrap:anywhere;white-space:pre-wrap}
+#review-tip{color:var(--muted)}
+#undo{margin-right:14px}
+#account label{font-size:16px;letter-spacing:0}
+#account input{display:block;width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 16px;font:inherit;color:inherit}
+#code{letter-spacing:.2em}
+#code-error{display:block;color:#903023;margin-bottom:12px}
+#welcome,#destination{overflow-wrap:anywhere}
+#examples button{font-size:18px;padding:13px 0}
+#examples span{font-size:15px}
+@media(max-width:440px){
+  .review-actions .pill{font-size:14px;padding:0 .85em}
+  .review-actions #copy{font-size:14px}
+}
 #privacy{margin-top:21px}
 body:has(dialog[open]){overflow:hidden}
 dialog{border:0;border-radius:30px;background:#f6faff;color:var(--ink);width:min(530px,92vw);padding:clamp(26px,4vw,46px);max-height:88svh}
@@ -434,13 +491,23 @@ dialog .pill{margin-top:10px;font-size:16px}
           <div class="draft">
             <div class="row">
               <label for="message">Your message</label>
-              <button id="clear">Clear</button>
+              <div><button id="undo" hidden>Undo</button> <button id="clear">Clear</button></div>
             </div>
-            <textarea id="message" maxlength="1000" placeholder="Write or paste your message here…" aria-describedby="privacy"></textarea>
+            <div class="scan-field">
+              <div id="highlights" aria-hidden="true"></div>
+              <textarea id="message" maxlength="1000" placeholder="Write or paste your message here…" aria-describedby="privacy" spellcheck="false"></textarea>
+            </div>
             <div class="row small"><button data-open="examples">Try an example <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></button><span id="count"></span></div>
+            <div class="scan-status">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCAzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTQyYjQ2IiBzdHJva2Utd2lkdGg9IjUuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPHBhdGggZD0iTTQgMTV2Nm04LTEzdjIwbTgtMjR2MjhtOC0yMXYxNG04LTExdjgiLz4KPC9zdmc+Cg==" alt="" width="22" height="20">
+              <span id="stage" role="status"></span>
+              <button id="rescan">Scan again</button>
+            </div>
+            <div class="track" aria-hidden="true"><div id="bar"></div></div>
             <div class="feedback" aria-live="polite">
               <strong id="tone"></strong>
               <p id="tip"></p>
+              <div id="findings"></div>
             </div>
           </div>
           <div class="rewrite">
@@ -450,11 +517,15 @@ dialog .pill{margin-top:10px;font-size:16px}
               <button aria-pressed="false">Professional</button>
               <button aria-pressed="false">Direct</button>
             </div>
+            <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
             <p id="result" aria-live="polite"></p>
-            <button id="copy" class="pill primary"><svg class="icon" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy rewrite</span></button>
+            <div class="review-actions">
+              <button id="copy" class="pill primary"><svg class="icon" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy rewrite</span></button>
+              <button id="review-button" data-open="review" class="pill">Review draft</button>
+            </div>
           </div>
         </div>
-        <p id="privacy">This demo uses local rules and sample rewrites. Your text stays in this tab.</p>
+        <p id="privacy">This demo uses local rules and sample rewrites. <span id="source">Analysis runs in your browser.</span></p>
       </div>
     </section>
   </main>
@@ -463,21 +534,65 @@ dialog .pill{margin-top:10px;font-size:16px}
     <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
     <h2 id="panel-title"></h2>
     <div id="menu" hidden>
+      <button data-open="account" id="profile">Demo sign-in</button>
       <a href="#demo">Playground</a><button data-open="how">How it works</button>
       <button data-open="examples">Examples</button><button data-open="about">About</button>
     </div>
+    <div id="account" hidden>
+      <p>Simulated sign-in for this tab. The demo displays your verification code here and sends no email.</p>
+      <form id="register">
+        <label for="nickname">Display name</label>
+        <input id="nickname" required maxlength="32" pattern=".*\S.*" value="Alex" autocomplete="off">
+        <label for="email">Demo email</label>
+        <input id="email" type="email" required value="alex@example.com" autocomplete="off">
+        <button class="pill primary">Create demo account</button>
+      </form>
+      <form id="verify" hidden>
+        <p id="destination"></p>
+        <p>Demo code <strong id="code"></strong></p>
+        <label for="otp">Verification code</label>
+        <input id="otp" required inputmode="numeric" maxlength="6" autocomplete="off">
+        <span role="alert" id="code-error"></span>
+        <div class="review-actions">
+          <button class="pill primary">Verify and sign in</button>
+          <button type="button" class="pill" id="resend">New code</button>
+          <button type="button" id="edit-account">Edit details</button>
+        </div>
+      </form>
+      <div id="signed-in" hidden>
+        <p id="welcome"></p>
+        <p id="progress"></p>
+        <div class="review-actions">
+          <a class="pill primary" href="#demo">Open playground</a>
+          <button id="logout" class="pill">Sign out</button>
+        </div>
+      </div>
+    </div>
     <div id="examples" hidden></div>
+    <div id="review" hidden>
+      <strong id="review-tone"></strong>
+      <p id="review-tip"></p>
+      <strong>Original</strong>
+      <p id="original"></p>
+      <strong id="review-mode"></strong>
+      <p id="suggestion"></p>
+      <p id="comparison"></p>
+      <div class="review-actions">
+        <button class="pill primary" id="apply">Use rewrite</button>
+        <button class="pill" id="keep">Keep original</button>
+      </div>
+    </div>
     <div id="how" hidden>
       <ol>
         <li><strong>Write a message.</strong> Paste a draft or pick an example from a work or personal conversation.</li>
         <li><strong>Check the tone.</strong> As you type, Neuro points out words and punctuation that could change how it reads.</li>
-        <li><strong>Try another voice.</strong> Compare friendly, professional and direct versions. Copy the one that fits.</li>
+        <li><strong>Try another voice.</strong> Compare friendly, professional and direct versions. Review the draft, apply a rewrite or copy it.</li>
       </ol>
       <a href="#demo" class="pill primary">Try the demo <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <div id="about" hidden>
       <p>Tone Neuron is a communication coach. Neuro, the little guy in blue, helps you hear how a message might sound to the person reading it.</p>
-      <p>This prototype runs in your browser. It uses examples and simple language rules, so check the meaning of a rewrite before you use it.</p>
+      <p>This prototype uses examples and simple language rules. Review the meaning of a rewrite before you use it.</p>
       <button class="pill primary" data-open="examples">See examples <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </dialog>
@@ -493,6 +608,27 @@ const examples = [
     Friendly: 'Hey, could you send me the report today? Thanks so much!',
     Professional: 'I’m following up on my earlier requests. Please send me the report by the end of today.',
     Direct: 'Please send me the report today.'
+  },
+  {
+    name: 'Sarcasm · Missed deadline',
+    text: 'Great job missing the deadline again!',
+    Friendly: 'We missed the deadline again. Can we figure out what got in the way together?',
+    Professional: 'We missed another deadline. Could you share what caused the delay and propose a revised delivery date?',
+    Direct: 'We missed the deadline again. Please send a revised delivery date.'
+  },
+  {
+    name: 'Sarcasm · Another meeting',
+    text: 'Oh great, another meeting that could have been an email. 🙄',
+    Friendly: 'Could we try an email update next time? It might save us all a little time.',
+    Professional: 'For future updates like this, could we use email and reserve meetings for decisions?',
+    Direct: 'Please send the next update by email.'
+  },
+  {
+    name: 'Sarcasm · Late reply',
+    text: 'Wow, thanks for finally replying. I only waited three days.',
+    Friendly: 'Thanks for getting back to me. Could you give me a quick heads-up next time if you need a few days?',
+    Professional: 'Thank you for replying. The three-day wait affected my planning. Could you confirm receipt sooner next time?',
+    Direct: 'I waited three days for a reply. Please confirm receipt sooner next time.'
   },
   {
     name: 'Giving feedback',
@@ -520,11 +656,85 @@ const examples = [
     Friendly: 'Hey, I’m trying to switch off after work. Could we keep texts to working hours?',
     Professional: 'Please limit messages to working hours so I can keep my evenings free.',
     Direct: 'Please only text me during work hours.'
+  },
+  {
+    name: 'Email · Urgent correction',
+    text: "You clearly didn't understand the instructions. Fix this immediately.",
+    tone: 'Sounds accusatory',
+    tip: '“You clearly” assigns blame. Focus on the correction and explain how soon you need it.',
+    Friendly: 'I think we may have read the instructions differently. Could you take another look and make the changes as soon as you can?',
+    Professional: 'There may have been a misunderstanding about the instructions. Could you review them and make the necessary changes as soon as possible?',
+    Direct: 'Please review the instructions and correct this immediately.'
+  },
+  {
+    name: 'Meeting · Disagreement',
+    text: 'That will never work. You missed the whole point.',
+    tone: 'Sounds dismissive',
+    tip: '“Never work” can shut down the discussion. State your concern and invite the other person to respond.',
+    Friendly: 'I’m not sure this solves the problem we started with. Could we walk through it together?',
+    Professional: 'I’m concerned this approach may miss our main objective. Could we revisit how it addresses that objective?',
+    Direct: 'I don’t think this meets our goal. Let’s revisit the approach.'
+  },
+  {
+    name: 'Global team · Time zones',
+    text: 'Can you send me the figures by EOD?',
+    tone: 'Deadline may be unclear',
+    tip: '“EOD” can mean different times across offices. Confirm whose working day sets the deadline.',
+    Friendly: 'Could you send me the figures by the end of your workday today? Thanks!',
+    Professional: 'Please send the figures by the end of your working day today and confirm your time zone.',
+    Direct: 'Send me the figures by the end of your workday today.'
   }
 ]
 
+function sarcasmCue(text) {
+  const patterns = [
+    [/\b(?:oh[,\s]+great[!,.…\s]+just what (?:i|we) needed|thanks a lot for that[.!]*\s*🙄|just what (?:i|we) needed[!,.…\s]+another)\b/iu,
+      'This reaction may express frustration indirectly. Describe the issue and ask for a next step.'],
+    [/\b(?:great|good|nice|amazing|fantastic|brilliant|excellent|perfect|awesome|wonderful)(?: (?:job|work|timing))?\b(?=[\s\S]{0,55}\b(?:missed|missing|forgot|forgetting|failed|failing|broke|breaking|ruined|ruining|late again|another (?:delay|meeting|bug|outage|problem|error)|messed up|messing up)\b)/i,
+      'Praise next to a setback can sound like a dig. Name the problem and suggest a next step.'],
+    [/\b(?:thanks|thank you)(?: a lot| so much)? for (?:nothing|finally|ignoring|wasting|making me wait|not (?:replying|responding|showing up|helping))\b/i,
+      'The thank-you can read as a complaint. Describe the impact and ask for what you need.'],
+    [/\b(?:yeah[ ,]+right|just what (?:i|we) needed|what a surprise|so much for that|slow clap|i (?:just )?love (?:it )?when)\b(?=[\s\S]{0,90}(?:🙄|another|again|late|wait|ignore|miss|cancel|forget|fail|break|never|hours|delay|crash|stuck|don['’]t))|\byeah[ ,]+right\b(?!\s+(?:now|here|there|away|after|before|on|at|next|in)\b)/i,
+      'This phrase can imply the opposite of its literal meaning. Say what you disagree with or want changed.'],
+    [/🙄|(?:^|\s)\/s(?=\s|$)/iu,
+      'This cue can make a sincere sentence sound ironic. Make the concern explicit so the reader can respond.']
+  ]
+  for (const [pattern, tip] of patterns) {
+    const match = text.match(pattern)
+    if (match) return { start: match.index, end: match.index + match[0].length, tip }
+  }
+}
+
+function rephraseSarcasm(text, mode) {
+  let point = text.replace(/🙄|(?:^|\s)\/s(?=\s|$)/gu, '').trim()
+    .replace(/^(?:oh|wow|well)[,\s!]+/i, '')
+    .replace(/^(?:great|good|nice|amazing|fantastic|brilliant|excellent|perfect|awesome|wonderful)(?: (?:job|work|timing))?(?: (?:on|at))?[\s,!.…:-]+/i, '')
+    .replace(/^(?:yeah[ ,]+right|just what (?:i|we) needed|what a surprise|so much for that|slow clap)[\s,!.…:-]*/i, '')
+    .replace(/^like (?:that|this) (?:will|would|could) work\b/i, 'I’m concerned this approach may fall short')
+    .replace(/^i (?:just )?love (?:it )?when /i, 'It’s frustrating when ')
+    .replace(/^(?:thanks|thank you)(?: a lot| so much)? for nothing\b/i, 'I still need help')
+    .replace(/^(?:thanks|thank you)(?: a lot| so much)? for finally /i, 'I would have appreciated an earlier response. Thanks for ')
+    .replace(/^(?:thanks|thank you)(?: a lot| so much)? for /i, 'I’m concerned about ')
+    .replace(/^missing /i, 'We missed ')
+    .replace(/^breaking /i, 'We broke ')
+    .replace(/^forgetting /i, 'We forgot ')
+    .replace(/^another /i, 'We have another ')
+    .replace(/[.!?…]+$/, '').trim()
+  if (!point || /^(?:great|perfect|awesome|brilliant|nice|thanks|sure|fantastic|wonderful)(?: job)?$/i.test(point)) {
+    point = 'I have concerns about this'
+  }
+  const followUp = {
+    Friendly: 'Could we talk through this together?',
+    Professional: 'Could we agree on how to address this?',
+    Direct: 'Let’s decide what to do next.'
+  }
+  return capitalize(point) + '. ' + followUp[mode]
+}
+
 function toneOf(text) {
   const signals = [
+    [/\b(?:EOD|COB|end of (?:the )?day|close of business)\b/i, 'ambiguous', 'Specify whose workday you mean or add a time zone.'],
+    [/\byou (?:clearly|obviously)\b/i, 'accusatory', 'Focus on the task and describe the change you want.'],
     [/\b(?:idiot|stupid|terrible|ridiculous|useless|hate|annoying|awful|angry|frustrat\w*|unacceptable|nonsense)\b|you (?:always|never)|what is wrong|why (?:didn['’]t|haven['’]t|can['’]t) you/i, 'frustrated', 'Describe what happened and the change you want.'],
     [/\b(?:asap|now|urgent(?:ly)?|immediately|hurry|right away|already|again and again)\b|[!?]{2,}/i, 'urgent', 'A specific deadline can make the request easier to act on.'],
     [/\b(?:maybe|sorry to bother|perhaps|possibly|i guess|sort of|kind of|just wondering|not sure|i think)\b/i, 'hesitant', 'Try leading with your question or recommendation.'],
@@ -554,11 +764,19 @@ function rewrite(text, mode) {
     draft = draft.toLowerCase().replace(/\bi\b/g,'I').replace(/(^|[.?!]\s+)[a-z]/g, capitalize)
   }
   draft = draft.replace(/^(?:hello|hi|hey)(?: there)?[!,.]?\s+/i, '')
+    .replace(/\b(?:eod|cob)\b/gi, 'the end of your workday')
+    .replace(/^you (?:clearly|obviously) (?:didn['’]t understand|misunderstood)/i, 'We may need to clarify')
+    .replace(/^you (?:clearly |obviously )?missed (?:it|the point)\b/i, 'We may have missed something')
+    .replace(/^you (?:clearly |obviously )?missed\b/i, 'We may have overlooked')
+    .replace(/^you (?:clearly|obviously) /i, 'It looks like you ')
+    .replace(/([.!?]\s+)fix this\b/gi, friendly ? '$1Could you fix this' : '$1Please fix this')
+    .replace(/(could you fix this[^.!?]*)[.!]$/i, '$1?')
+    .replace(/^i already asked (?:twice|once|before)[.!]\s*/i, '')
     .replace(/^(?:sorry to bother you[,.]? (?:but )?|i (?:was )?just (?:wanted to ask if |wondering if )|maybe |perhaps )/i, '')
     .replace(/\b(?:asap|immediately|right now)\b/gi, friendly ? 'as soon as you can' : 'as soon as possible')
     .replace(/\bnow(?=[!?.]*$)/i, friendly ? 'as soon as you can' : 'now')
     .replace(/^i (?:really )?hate\b/i, friendly ? 'I’m having a hard time with' : 'I strongly dislike')
-    .replace(/^you never (.+?)[.!]*$/i, 'I’ve noticed a recurring issue. Could you $1?')
+    .replace(/^you never ([^.!?]+)[.!?]*$/i, 'I’ve noticed a recurring issue. Could you $1?')
     .replace(/^this makes no sense/i, 'I’m having trouble following this')
     .replace(/^why haven['’]t you (?:sent|given) me (.+?)\?*$/i, 'Could you send me $1?')
     .replace(/\bthis (?:is|looks) (?:stupid|terrible|ridiculous|awful|useless)\b/gi, 'this needs another look')
@@ -593,13 +811,51 @@ function rewrite(text, mode) {
   return (friendly ? 'Hey! ' : 'Hello,\n\n') + draft
 }
 
-function coach(text, mode) {
-  const message = text.trim()
-  if (!message) return ['Ready when you are', 'Start typing to see how your message might sound.', 'Your rewrite will appear here.']
-  const example = examples.find(item => item.text === message)
-  if (example) return [example.tone, example.tip, example[mode]]
-  return [...toneOf(message), rewrite(message, mode)]
+// Keep offsets in the original string so highlights line up with the editor.
+function scanPhrases(text, cue = sarcasmCue(text)) {
+  const rules = [
+    ['Blame', /\b(?:you (?:clearly|obviously|never|always)|you missed the whole point|your fault|you failed to)\b/gi],
+    ['Dismissive language', /\b(?:makes no sense|never work|really annoying|stupid|idiot|ridiculous|terrible|useless|hate|awful|unacceptable|nonsense)\b/gi],
+    ['Pressure', /\b(?:already asked (?:twice|once|before)|asap|right now|now|immediately|urgent(?:ly)?|hurry|right away)\b|[!?]{2,}/gi],
+    ['Command', /\byou (?:need to|must|have to)\b|(?:^|(?<=[.!?]\s))(?:send me|fix this|stop texting|give me|do it)\b/gi],
+    ['Hesitation', /\b(?:sorry to bother you|maybe|perhaps|possibly|i guess|just wondering|not sure)\b/gi],
+    ['Unclear timing', /\b(?:eod|cob|close of business|end of (?:the )?day)\b/gi]
+  ]
+  const hits = []
+  if (cue) hits.push({ label: 'Possible sarcasm', start: cue.start, end: cue.end })
+  for (const [label, pattern] of rules) {
+    for (const match of text.matchAll(pattern)) {
+      if (cue && match.index < cue.end && match.index + match[0].length > cue.start) continue
+      hits.push({ label, start: match.index, end: match.index + match[0].length })
+    }
+  }
+  return hits.sort((a, b) => a.start - b.start)
 }
+
+function analyze(text) {
+  const message = text.trim()
+  const normalize = value => value.toLowerCase().replaceAll('’', "'").replace(/\s+/g, ' ').replace(/[.!?]+$/, '')
+  const key = normalize(message)
+  const example = examples.find(item => normalize(item.text) === key)
+  const cue = sarcasmCue(text)
+  let [tone, tip] = toneOf(message)
+  if (cue) {
+    tone = 'Possible sarcasm'
+    tip = '“' + text.slice(cue.start, cue.end).trim() + '” may sound sarcastic. ' + cue.tip
+  } else if (example?.tone) {
+    tone = example.tone
+    tip = example.tip
+  }
+  const rewrites = {}
+  for (const mode of ['Friendly', 'Professional', 'Direct']) {
+    if (example) rewrites[mode] = example[mode]
+    else if (cue) rewrites[mode] = rephraseSarcasm(message, mode)
+    else rewrites[mode] = rewrite(message, mode)
+  }
+  return { tone, tip, rewrites, hits: scanPhrases(text, cue) }
+}
+
+if (typeof module !== 'undefined') module.exports = { analyze }
 
 const $ = selector => document.querySelector(selector)
 const panel = $('#panel')
@@ -608,35 +864,177 @@ const result = $('#result')
 const copy = $('#copy')
 const choices = document.querySelectorAll('.modes button')
 let mode = 'Friendly'
+const endpoint = document.querySelector('meta[name="coach-api"]')?.content
+const review = $('#review-button')
 let copyTimer
+let pending
+let revision = 0
+let analysis
+let previous = ''
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const highlights = $('#highlights')
+const editor = $('.editor')
+const replay = $('#rescan')
+const stages = ['Reading the message…', 'Checking tone and sarcasm…', 'Comparing three rewrites…']
 
-function update() {
+function matchScroll() {
+  highlights.style.width = message.clientWidth + 'px'
+  highlights.scrollTop = message.scrollTop
+}
+message.addEventListener('scroll', matchScroll)
+new ResizeObserver(matchScroll).observe(message)
+
+function showHighlights(text, hits) {
+  highlights.replaceChildren()
+  let cursor = 0
+  for (const hit of hits) {
+    const mark = document.createElement('mark')
+    mark.textContent = text.slice(hit.start, hit.end)
+    highlights.append(text.slice(cursor, hit.start), mark)
+    cursor = hit.end
+  }
+  highlights.append(text.slice(cursor) + '\n')
+  matchScroll()
+}
+
+function showStage(label, percent) {
+  $('#stage').textContent = label
+  $('#bar').style.width = percent + '%'
+}
+
+function showFindings() {
+  const findings = $('#findings')
+  findings.replaceChildren()
+  const hits = analysis?.hits ?? []
+  showHighlights(message.value, hits)
+  if (!analysis) {
+    showStage(message.value.trim() ? 'Waiting for a pause…' : 'Ready to scan', 0)
+    return
+  }
+  const count = hits.length
+  showStage('Scan complete · ' + count + (count === 1 ? ' flag' : ' flags'), 100)
+  for (const label of new Set(hits.map(hit => hit.label))) {
+    const tag = document.createElement('button')
+    tag.textContent = label
+    tag.title = 'Locate the phrase in your message'
+    tag.onclick = () => {
+      const hit = hits.find(item => item.label === label)
+      message.focus()
+      message.setSelectionRange(hit.start, hit.end)
+      const mark = highlights.querySelectorAll('mark')[hits.indexOf(hit)]
+      message.scrollTop = mark.offsetTop - message.clientHeight / 2
+    }
+    findings.append(tag)
+  }
+}
+
+function render() {
   clearTimeout(copyTimer)
-  const [tone, tip, output] = coach(message.value, mode)
-  $('#tone').textContent = tone
-  $('#tip').textContent = tip
-  result.textContent = output
+  const busy = Boolean(message.value.trim() && !analysis)
+  editor.classList.toggle('scanning', busy)
+  replay.disabled = !analysis
+  $('#tone').textContent = analysis?.tone ?? (busy ? '' : 'Ready when you are')
+  $('#tip').textContent = analysis?.tip ?? (busy ? '' : 'Start typing to see how your message might sound.')
+  result.textContent = analysis?.rewrites[mode] ?? (busy ? '' : 'Your rewrite will appear here.')
   $('#count').textContent = message.value.length + ' / 1000'
-  copy.disabled = !message.value.trim()
+  copy.disabled = review.disabled = !analysis
   $('#clear').disabled = !message.value
+  $('#undo').hidden = !previous
   $('#copy span').textContent = 'Copy rewrite'
+}
+
+async function getAnalysis(text) {
+  if (endpoint) {
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text }),
+        signal: AbortSignal.timeout(1500)
+      })
+      if (!response.ok) throw new Error('API unavailable')
+      const data = await response.json()
+      if (data?.tone && data.tip && Array.isArray(data.hits) &&
+          Array.from(choices).every(choice => data.rewrites?.[choice.textContent])) {
+        return { data, source: 'Analysis runs on the local server.' }
+      }
+    } catch {
+      // The presenter can carry on if the local service stops.
+    }
+  }
+  const source = endpoint ? 'Offline mode · Analysis runs in your browser.' : 'Analysis runs in your browser.'
+  return { data: analyze(text), source }
+}
+
+function update(delay = 0, duration = 1950) {
+  const text = message.value
+  const current = ++revision
+  clearTimeout(pending)
+  analysis = null
+  render()
+  showFindings()
+  if (!text.trim()) return
+  if (reduced.matches) duration = 0
+  pending = setTimeout(async () => {
+    const request = getAnalysis(text)
+    if (duration) {
+      for (const [index, stage] of stages.entries()) {
+        showStage(stage, [24, 61, 91][index])
+        if (index === 1) showHighlights(text, scanPhrases(text))
+        await new Promise(resolve => setTimeout(resolve, duration / stages.length))
+        if (current !== revision) return
+      }
+    }
+    const { data, source } = await request
+    if (current !== revision) return
+    analysis = data
+    $('#source').textContent = source
+    showFindings()
+    render()
+  }, delay)
 }
 
 function selectMode(button) {
   for (const choice of choices) choice.setAttribute('aria-pressed', choice === button)
   mode = button.textContent
-  update()
+  render()
 }
 
 for (const button of choices) button.onclick = () => selectMode(button)
 $('#clear').onclick = () => {
+  previous = message.value
   message.value = ''
   update()
   message.focus()
 }
-message.oninput = update
+$('#undo').onclick = () => {
+  message.value = previous
+  previous = ''
+  update()
+  message.focus()
+}
+message.oninput = () => {
+  previous = ''
+  update(350, 930)
+}
+$('#keep').onclick = () => panel.close()
+$('#apply').onclick = () => {
+  previous = message.value
+  message.value = result.textContent
+  panel.close()
+  update()
+  message.focus()
+}
 message.value = examples[0].text
-update()
+update(0, 0)
+replay.onclick = () => update()
+// Begin the first presentation scan as the editor comes into view.
+const firstVisit = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return
+  firstVisit.disconnect()
+  if (revision === 1 && !reduced.matches) update()
+}, { threshold: 0.25 })
+firstVisit.observe($('.draft'))
 
 copy.onclick = async () => {
   const label = $('#copy span')
@@ -666,8 +1064,10 @@ for (const item of examples) {
   sample.textContent = item.text
   option.append(sample)
   option.onclick = () => {
+    previous = message.value
     message.value = item.text
     selectMode(choices[0])
+    update()
     panel.close()
     location.hash = 'demo'
     $('#demo').scrollIntoView()
@@ -675,10 +1075,74 @@ for (const item of examples) {
   $('#examples').append(option)
 }
 
-const titles = {how:'How it works', menu:'Menu', examples:'Try an example', about:'Tone Neuron'}
+// A presentation-only account lives in memory until sign-out or reload.
+let applied = 0
+function accountStep(step, title) {
+  for (const section of ['register', 'verify', 'signed-in']) {
+    $('#' + section).hidden = section !== step
+  }
+  titles.account = title
+  $('#panel-title').textContent = title
+}
+
+function newCode() {
+  $('#code').textContent = String(100000 + Math.floor(Math.random() * 900000))
+  $('#otp').value = ''
+  $('#code-error').textContent = ''
+  $('#otp').focus()
+}
+
+$('#register').onsubmit = event => {
+  event.preventDefault()
+  accountStep('verify', 'Verify email')
+  $('#destination').textContent = 'Signing in as ' + $('#email').value
+  newCode()
+}
+$('#resend').onclick = newCode
+$('#edit-account').onclick = () => accountStep('register', 'Demo sign-in')
+$('#verify').onsubmit = event => {
+  event.preventDefault()
+  if ($('#otp').value !== $('#code').textContent) {
+    $('#code-error').textContent = 'Enter the six digits shown above.'
+    $('#otp').select()
+    return
+  }
+  const name = $('#nickname').value.trim()
+  $('#profile').textContent = 'My session'
+  $('#welcome').textContent = 'Welcome, ' + name + '!'
+  applied = 0
+  $('#progress').textContent = 'Rewrites applied this session · 0'
+  accountStep('signed-in', 'My session')
+}
+$('#apply').addEventListener('click', () => {
+  if (!$('#signed-in').hidden) {
+    applied += 1
+    $('#progress').textContent = 'Rewrites applied this session · ' + applied
+  }
+})
+$('#logout').onclick = () => {
+  $('#register').reset()
+  $('#verify').reset()
+  $('#profile').textContent = 'Demo sign-in'
+  for (const id of ['code', 'destination', 'welcome', 'progress']) $('#' + id).textContent = ''
+  accountStep('register', 'Demo sign-in')
+}
+
+const titles = {how:'How it works', menu:'Menu', examples:'Try an example', about:'Tone Neuron', review:'Review draft', account:'Demo sign-in'}
 for (const button of document.querySelectorAll('[data-open]')) {
   button.onclick = () => {
     const key = button.dataset.open
+    if (key === 'review') {
+      $('#review-tone').textContent = analysis.tone
+      $('#review-tip').textContent = analysis.tip
+      $('#original').textContent = message.value
+      $('#review-mode').textContent = mode + ' rewrite'
+      $('#suggestion').textContent = result.textContent
+      const remaining = scanPhrases(result.textContent).length
+      $('#comparison').textContent = 'Tone flags · Original ' + analysis.hits.length + ' → Rewrite ' + remaining
+      $('#apply').disabled = result.textContent.length > message.maxLength
+      $('#apply').textContent = $('#apply').disabled ? 'Over 1000 characters' : 'Use rewrite'
+    }
     for (const section of panel.querySelectorAll(':scope > div')) section.hidden = section.id !== key
     $('#panel-title').textContent = titles[key]
     if (!panel.open) panel.showModal()

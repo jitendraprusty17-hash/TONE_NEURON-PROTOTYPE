@@ -1,0 +1,10 @@
+{
+  "name": "tone-neuron-demo",
+  "private": true,
+  "scripts": {
+    "start": "node backend/server.cjs",
+    "build": "node .tools/package.cjs",
+    "test": "node .tools/test.cjs"
+  },
+  "engines": { "node": ">=18" }
+}

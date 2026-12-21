@@ -7,8 +7,10 @@
   <title>Tone Neuron — Your communication coach</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css">
-  <script defer src="coach.js"></script>
+  <script defer src="../shared/coach.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="sample.js"></script>
+  <script defer src="voice.js"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -32,7 +34,7 @@
         <p>Check how your message comes across and find the right tone before you hit send.</p>
         <div class="actions">
           <a href="#demo" class="pill primary">Try the demo <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <button class="pill" data-open="how">How it works</button>
+          <button class="pill" data-open="voice"><svg class="icon" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Voice demo</button>
         </div>
       </div>
 
@@ -70,6 +72,14 @@
             </g>
             <path id="lashes" fill="none" stroke="#66341f" stroke-linecap="round" stroke-width="7"/>
           </g>
+          <g id="reaction">
+            <path id="smile" fill="#56291e" d="M530 586 Q581 608 629 577 Q588 662 530 586Z"/>
+            <path fill="#da8378" d="M553 608 Q577 593 607 605 Q582 632 553 608Z"/>
+          </g>
+          <g id="surprise">
+            <ellipse cx="581" cy="601" rx="32" ry="34" fill="#572d24"/>
+            <ellipse cx="581" cy="618" rx="19" ry="10" fill="#c97870"/>
+          </g>
         </svg>
       </div>
       <div class="footline">
@@ -88,13 +98,23 @@
           <div class="draft">
             <div class="row">
               <label for="message">Your message</label>
-              <button id="clear">Clear</button>
+              <div><button id="undo" hidden>Undo</button> <button id="clear">Clear</button></div>
             </div>
-            <textarea id="message" maxlength="1000" placeholder="Write or paste your message here…" aria-describedby="privacy"></textarea>
+            <div class="scan-field">
+              <div id="highlights" aria-hidden="true"></div>
+              <textarea id="message" maxlength="1000" placeholder="Write or paste your message here…" aria-describedby="privacy" spellcheck="false"></textarea>
+            </div>
             <div class="row small"><button data-open="examples">Try an example <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></button><span id="count"></span></div>
+            <div class="scan-status">
+              <img src="assets/mark.svg" alt="" width="22" height="20">
+              <span id="stage" role="status"></span>
+              <button id="rescan">Scan again</button>
+            </div>
+            <div class="track" aria-hidden="true"><div id="bar"></div></div>
             <div class="feedback" aria-live="polite">
               <strong id="tone"></strong>
               <p id="tip"></p>
+              <div id="findings"></div>
             </div>
           </div>
           <div class="rewrite">
@@ -104,11 +124,15 @@
               <button aria-pressed="false">Professional</button>
               <button aria-pressed="false">Direct</button>
             </div>
+            <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
             <p id="result" aria-live="polite"></p>
-            <button id="copy" class="pill primary"><svg class="icon" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy rewrite</span></button>
+            <div class="review-actions">
+              <button id="copy" class="pill primary"><svg class="icon" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy rewrite</span></button>
+              <button id="review-button" data-open="review" class="pill">Review draft</button>
+            </div>
           </div>
         </div>
-        <p id="privacy">This demo uses local rules and sample rewrites. Your text stays in this tab.</p>
+        <p id="privacy">This demo uses local rules and sample rewrites. <span id="source">Analysis runs in your browser.</span></p>
       </div>
     </section>
   </main>
@@ -117,21 +141,86 @@
     <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
     <h2 id="panel-title"></h2>
     <div id="menu" hidden>
+      <button data-open="voice">Voice demo</button>
+      <button data-open="account" id="profile">Demo sign-in</button>
       <a href="#demo">Playground</a><button data-open="how">How it works</button>
       <button data-open="examples">Examples</button><button data-open="about">About</button>
     </div>
+    <div id="voice" hidden>
+      <div id="voice-stage"></div>
+      <div class="voice-controls">
+        <div class="label">Voice demo</div>
+        <h3 id="expression" aria-live="polite">Talk to Neuro</h3>
+        <p id="voice-tip">Speak softly, then add emphasis. Watch Neuro react to your volume and pitch.</p>
+        <canvas id="wave" width="720" height="120" aria-hidden="true"></canvas>
+        <div class="voice-values">
+          <span id="input-name">Ready</span><span id="volume">— dBFS</span><span id="pitch">— Hz</span>
+        </div>
+        <div class="review-actions">
+          <button id="listen" class="pill primary">Use mic</button>
+          <button id="play-sample" class="pill">Play sample</button>
+          <button id="stop-voice" class="pill primary" hidden>Stop</button>
+        </div>
+        <input type="file" accept="audio/*" id="audio-file" hidden>
+        <button id="choose-file">Choose an audio file</button>
+        <p class="small">Audio stays on this device. Expressions reflect sound patterns and can vary with background noise.</p>
+      </div>
+    </div>
+    <div id="account" hidden>
+      <p>Simulated sign-in for this tab. The demo displays your verification code here and sends no email.</p>
+      <form id="register">
+        <label for="nickname">Display name</label>
+        <input id="nickname" required maxlength="32" pattern=".*\S.*" value="Alex" autocomplete="off">
+        <label for="email">Demo email</label>
+        <input id="email" type="email" required value="alex@example.com" autocomplete="off">
+        <button class="pill primary">Create demo account</button>
+      </form>
+      <form id="verify" hidden>
+        <p id="destination"></p>
+        <p>Demo code <strong id="code"></strong></p>
+        <label for="otp">Verification code</label>
+        <input id="otp" required inputmode="numeric" maxlength="6" autocomplete="off">
+        <span role="alert" id="code-error"></span>
+        <div class="review-actions">
+          <button class="pill primary">Verify and sign in</button>
+          <button type="button" class="pill" id="resend">New code</button>
+          <button type="button" id="edit-account">Edit details</button>
+        </div>
+      </form>
+      <div id="signed-in" hidden>
+        <p id="welcome"></p>
+        <p id="progress"></p>
+        <div class="review-actions">
+          <a class="pill primary" href="#demo">Open playground</a>
+          <button id="logout" class="pill">Sign out</button>
+        </div>
+      </div>
+    </div>
     <div id="examples" hidden></div>
+    <div id="review" hidden>
+      <strong id="review-tone"></strong>
+      <p id="review-tip"></p>
+      <strong>Original</strong>
+      <p id="original"></p>
+      <strong id="review-mode"></strong>
+      <p id="suggestion"></p>
+      <p id="comparison"></p>
+      <div class="review-actions">
+        <button class="pill primary" id="apply">Use rewrite</button>
+        <button class="pill" id="keep">Keep original</button>
+      </div>
+    </div>
     <div id="how" hidden>
       <ol>
         <li><strong>Write a message.</strong> Paste a draft or pick an example from a work or personal conversation.</li>
         <li><strong>Check the tone.</strong> As you type, Neuro points out words and punctuation that could change how it reads.</li>
-        <li><strong>Try another voice.</strong> Compare friendly, professional and direct versions. Copy the one that fits.</li>
+        <li><strong>Try another voice.</strong> Compare friendly, professional and direct versions. Review the draft, apply a rewrite or copy it.</li>
       </ol>
       <a href="#demo" class="pill primary">Try the demo <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <div id="about" hidden>
       <p>Tone Neuron is a communication coach. Neuro, the little guy in blue, helps you hear how a message might sound to the person reading it.</p>
-      <p>This prototype runs in your browser. It uses examples and simple language rules, so check the meaning of a rewrite before you use it.</p>
+      <p>This prototype uses examples and simple language rules. Review the meaning of a rewrite before you use it.</p>
       <button class="pill primary" data-open="examples">See examples <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </dialog>

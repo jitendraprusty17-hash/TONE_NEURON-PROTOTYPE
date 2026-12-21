@@ -1,4 +1,34 @@
 # Tone Neuron
+
+## Run this showcase
+
+On Windows, double-click **Start Demo.cmd** to launch the demo in your browser on an available local port. Leave the terminal open during the pitch. The launcher opens the offline presentation if Node is unavailable.
+
+Select **Try the demo** to run the first scan. Use **Scan again** to replay it. Select a flag below the explanation to locate the wording. **Review draft** compares how many phrases matched the demo rules before and after the rewrite. The scan animation is timed for presentation and the counts come from the text.
+
+Open [Tone Neuron Demo.html](Tone%20Neuron%20Demo.html) for a single-file offline presentation. To run the frontend and local API together, use Node.js 18 or newer from the repository root.
+
+```powershell
+node backend/server.cjs
+```
+
+Open [the playground](http://127.0.0.1:4173). Press Ctrl+C to stop the server. The presentation uses built-in Node modules and bundled fonts.
+
+1. Move the pointer across Neuro, then choose **Try the demo**.
+2. Select **Try an example** and choose the urgent email, meeting disagreement or global team deadline. You can also type an English draft of up to 1,000 characters.
+3. Compare **Friendly**, **Professional** and **Direct**. Use **Review draft** to compare both versions, apply a rewrite, undo it or keep the original.
+4. For the optional account walkthrough, open the menu and choose **Demo sign-in**. Use the sample address and the code displayed on screen. **My session** counts applied rewrites until sign-out or reload.
+
+The account and email verification are simulated in memory. The meeting and email examples use text scenarios. The prototype uses hand-written examples and English rules, so custom rewrites can miss context. Check the wording before copying.
+
+The browser UI and assets live in `frontend/`. The Node server in `backend/` accepts `POST /api/analyze` with a JSON body such as `{"text":"Please send the report."}`. Both the server and offline page use `shared/coach.js`. If the local API becomes unavailable, the page analyzes drafts in the browser.
+
+Run `npm run build` after source edits to regenerate the offline file. Browser tests require Chrome and `npm ci --prefix .tools`, then `npm test`.
+
+## Parent project background
+
+The following architecture, setup instructions and historical test results describe the broader Tone Neuron project. Use the showcase instructions above for this repository.
+
 ### AI-Powered Cross-Cultural Communication Assistant
 
 ![Status](https://img.shields.io/badge/Status-Prototype-orange) ![Backend](https://img.shields.io/badge/Backend-FastAPI-009688) ![Frontend](https://img.shields.io/badge/Frontend-React-blue)
