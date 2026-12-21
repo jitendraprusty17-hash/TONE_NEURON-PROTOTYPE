@@ -2,7 +2,9 @@
 
 ## Run this showcase
 
-On Windows, double-click **Start Demo.cmd** to launch the demo in your browser on an available local port. Leave the terminal open during the pitch. The launcher opens the offline presentation if Node is unavailable.
+On Windows, double-click **Start Demo.cmd**. With Python, FastAPI and Uvicorn installed, it opens [the studio](http://127.0.0.1:8000/studio/) with a link to [the full dashboard](http://127.0.0.1:8000/). Leave the terminal open during the pitch. The launcher falls back to the Node playground or the standalone HTML presentation if needed.
+
+For voice reactions, select **Voice demo** and **Play sample**, **Use mic**, or **Choose an audio file**. The browser measures volume and estimates pitch locally. Neuro’s expressions illustrate delivery cues. Stop or close the dialog to release the microphone. The dashboard’s separate meeting transcription button uses browser speech recognition and may require internet access.
 
 Select **Try the demo** to run the first scan. Use **Scan again** to replay it. Select a flag below the explanation to locate the wording. **Review draft** compares how many phrases matched the demo rules before and after the rewrite. The scan animation is timed for presentation and the counts come from the text.
 

@@ -1,5 +1,14 @@
 {
-  "analyses": [],
+  "analyses": [
+    {
+      "text": "Your work is terrible. Fix it immediately.",
+      "risk_score": 82,
+      "risk_level": "high",
+      "tone": "Hostile & Accusatory",
+      "channel": "email",
+      "timestamp": "2026-12-21T19:14:48Z"
+    }
+  ],
   "decisions": [],
   "sent_emails": [
     {
@@ -65,19 +74,22 @@
   "active_culture": "United States",
   "culture_override": null,
   "coach": {
-    "score": 74,
+    "score": 73,
     "xp": 120,
     "streak_days": 5,
     "rewrites_applied": 0,
     "high_risk_prevented": 0,
-    "messages_analyzed": 0,
+    "messages_analyzed": 1,
     "mistakes": {
       "Excessive directness": 2,
       "Urgency pressure": 1,
       "Ambiguous deadline": 1,
       "Blame / accusation": 0,
       "Sarcasm": 0,
-      "Unprofessional wording": 0
+      "Unprofessional wording": 0,
+      "Rudeness": 1,
+      "Aggression": 1,
+      "Potential cultural misunderstanding": 1
     },
     "completed_exercises": [],
     "history": [
@@ -89,10 +101,77 @@
     ]
   },
   "mascot": {
-    "state": "idle",
-    "message": "Demo reset! Ready for a fresh presentation.",
-    "risk_level": "low",
-    "updated_at": "2026-12-21T16:57:34Z"
+    "state": "warning",
+    "message": "High risk (82/100): Hostile & Accusatory. Want a calmer rewrite?",
+    "risk_level": "high",
+    "updated_at": "2026-12-21T19:14:48Z"
   },
-  "pipeline_events": []
+  "pipeline_events": [
+    {
+      "timestamp": "2026-12-21T19:14:48Z",
+      "channel": "email",
+      "stages": [
+        {
+          "id": "user_comm",
+          "label": "User Communication",
+          "detail": "Source: email",
+          "status": "completed"
+        },
+        {
+          "id": "input_capture",
+          "label": "Input Capture",
+          "detail": "Text normalized & sanitized",
+          "status": "completed"
+        },
+        {
+          "id": "intel_engine",
+          "label": "Intelligence Engine",
+          "detail": "Rule-based Demo Engine active",
+          "status": "completed"
+        },
+        {
+          "id": "tone_detect",
+          "label": "Tone Detection",
+          "detail": "Hostile & Accusatory",
+          "status": "completed"
+        },
+        {
+          "id": "cultural_ctx",
+          "label": "Cultural Context Analysis",
+          "detail": "Profile: United States",
+          "status": "completed"
+        },
+        {
+          "id": "risk_assess",
+          "label": "Risk Assessment",
+          "detail": "Risk level: HIGH",
+          "status": "completed"
+        },
+        {
+          "id": "protect_coach",
+          "label": "Protect or Coach",
+          "detail": "Gate: hold_and_confirm",
+          "status": "completed"
+        },
+        {
+          "id": "mascot_notify",
+          "label": "Mascot Notification",
+          "detail": "Mascot alerted (high)",
+          "status": "completed"
+        },
+        {
+          "id": "user_decision",
+          "label": "User Decision",
+          "detail": "Awaiting or recorded user approval",
+          "status": "completed"
+        },
+        {
+          "id": "comm_history",
+          "label": "Communication History",
+          "detail": "Saved at 2026-12-21T19:14:48Z",
+          "status": "completed"
+        }
+      ]
+    }
+  ]
 }

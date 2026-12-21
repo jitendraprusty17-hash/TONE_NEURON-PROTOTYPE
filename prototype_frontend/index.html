@@ -1,43 +1,44 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tone Neuron — Faculty Demo Prototype</title>
+  <title>Tone Neuron · Dashboard</title>
+  <link rel="icon" href="/studio/assets/mark.svg">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <div id="app" class="app-shell">
     <!-- Sidebar -->
     <aside class="sidebar" aria-label="Primary Navigation">
-      <div class="brand">
-        <div class="brand-mark">TN</div>
-        <div>
-          <div class="brand-name">Tone Neuron</div>
-          <div class="brand-tag">DEMO MODE · Simulated AI</div>
-        </div>
-      </div>
+      <a class="brand" href="/studio/" aria-label="Tone Neuron studio">
+        <img src="/studio/assets/mark.svg" width="35" height="32" alt="">
+        <span>Tone Neuron<sup>™</sup></span>
+      </a>
 
+      <button id="mobile-menu" class="btn btn-ghost" aria-controls="nav-list" aria-expanded="false">Menu</button>
       <nav class="nav-list" id="nav-list">
-        <button class="nav-item active" data-view="overview"><span>1. Overview</span></button>
-        <button class="nav-item" data-view="analyzer"><span>2. Communication Analyzer</span></button>
-        <button class="nav-item" data-view="email"><span>3. Email Assistant</span></button>
-        <button class="nav-item" data-view="meeting"><span>4. Meeting Assistant</span></button>
-        <button class="nav-item" data-view="culture"><span>5. Cultural Intelligence</span></button>
-        <button class="nav-item" data-view="persona"><span>6. TonePersona</span></button>
-        <button class="nav-item" data-view="coach"><span>7. Communication Coach</span></button>
-        <button class="nav-item" data-view="analytics"><span>8. Analytics</span></button>
-        <button class="nav-item" data-view="settings"><span>9. Settings</span></button>
+        <button class="nav-item active" data-view="overview"><span>Overview</span></button>
+        <button class="nav-item" data-view="analyzer"><span>Tone analyzer</span></button>
+        <button class="nav-item" data-view="email"><span>Email assistant</span></button>
+        <button class="nav-item" data-view="meeting"><span>Meeting assistant</span></button>
+        <button class="nav-item" data-view="culture"><span>Cultural context</span></button>
+        <button class="nav-item" data-view="persona"><span>TonePersona</span></button>
+        <button class="nav-item" data-view="coach"><span>Coaching</span></button>
+        <button class="nav-item" data-view="analytics"><span>Analytics</span></button>
+        <button class="nav-item" data-view="settings"><span>Settings</span></button>
         <div class="nav-divider"></div>
-        <button class="nav-item accent" data-view="architecture"><span>System Architecture</span></button>
-        <button class="nav-item accent" data-view="presentation"><span>Presentation Mode</span></button>
+        <a class="studio-link" href="/studio/#demo">Tone playground ↗</a>
+        <a class="studio-link" href="/studio/#voice">Voice reactions ↗</a>
+        <button class="nav-item accent" data-view="architecture"><span>How it works</span></button>
+        <button class="nav-item accent" data-view="presentation"><span>Presentation</span></button>
       </nav>
 
       <div class="sidebar-footer">
         <div class="mascot-mini" id="mascot-mini">
           <div class="mascot-dot" id="mascot-dot"></div>
           <div>
-            <div class="mascot-mini-title">Neuro Mascot: <strong id="mascot-state-label">idle</strong></div>
+            <div class="mascot-mini-title">Neuro · <strong id="mascot-state-label">idle</strong></div>
             <div class="mascot-mini-msg" id="mascot-msg-label">Ready to assist.</div>
           </div>
         </div>
@@ -49,45 +50,56 @@
       <header class="topbar">
         <div class="topbar-left">
           <h1 id="page-title">Overview</h1>
-          <span class="badge badge-demo">Rule-Based Demo Engine · Offline Ready</span>
+          <span class="badge badge-demo">Local demo</span>
         </div>
         <div class="topbar-actions">
-          <button class="btn btn-ghost" id="theme-toggle" title="Toggle Dark/Light Theme">Theme: Dark</button>
-          <button class="btn btn-primary" id="start-presentation-btn">Start Faculty Demo</button>
-          <button class="btn btn-ghost" id="auth-btn">Demo Sign-In</button>
+          <button class="btn btn-ghost" id="theme-toggle" title="Toggle Dark/Light Theme">Dark mode</button>
+          <button class="btn btn-primary" id="start-presentation-btn">Start presentation</button>
+          <button class="btn btn-ghost" id="auth-btn">Demo sign-in</button>
         </div>
       </header>
 
       <main class="content" id="content">
         <!-- 1. OVERVIEW -->
         <section class="view active" id="view-overview">
+          <div class="welcome">
+            <div class="welcome-copy">
+              <h2>How will it <em>sound?</em></h2>
+              <p>Check a message before you send it, or practice saying it aloud.</p>
+              <div class="row-gap">
+                <button class="btn btn-primary" data-jump="analyzer">Analyze a message ↗</button>
+                <a href="/studio/#voice" class="btn btn-ghost">Try voice</a>
+              </div>
+            </div>
+            <img src="/studio/assets/neuro.png" width="1122" height="1402" alt="Neuro">
+          </div>
           <div class="grid-4" id="overview-kpis"></div>
           <div class="grid-2 mt-16">
             <div class="card">
               <div class="card-head">
-                <h3>Communication Score Trend</h3>
-                <span class="muted">Session-derived</span>
+                <h3>Score history</h3>
+                <span class="muted">Higher is better</span>
               </div>
               <div id="overview-chart" class="chart-box"></div>
             </div>
             <div class="card">
               <div class="card-head">
-                <h3>Recent Analyses</h3>
-                <button class="btn btn-sm btn-ghost" data-jump="analyzer">Open Analyzer</button>
+                <h3>Recent messages</h3>
+                <button class="btn btn-sm btn-ghost" data-jump="analyzer">Open analyzer</button>
               </div>
               <div id="overview-recent" class="list-stack"></div>
             </div>
           </div>
           <div class="card mt-16">
             <div class="card-head">
-              <h3>Quick Launch Prototype Modules</h3>
-              <span class="muted">Detect · Protect · Coach</span>
+              <h3>Practice a conversation</h3>
+
             </div>
             <div class="quick-grid">
-              <button class="quick-tile" data-jump="analyzer"><strong>Analyze Custom Text</strong><span>Detect rudeness, sarcasm, directness &amp; risk</span></button>
-              <button class="quick-tile" data-jump="email"><strong>Email Simulator</strong><span>Test send-time protection &amp; rewrites</span></button>
-              <button class="quick-tile" data-jump="meeting"><strong>Meeting Assistant</strong><span>Private real-time coaching whispers</span></button>
-              <button class="quick-tile" data-jump="architecture"><strong>Interactive Architecture</strong><span>Watch live pipeline stages light up</span></button>
+              <button class="quick-tile" data-jump="email"><strong>Email assistant</strong><span>Review a draft before sending.</span></button>
+              <button class="quick-tile" data-jump="meeting"><strong>Meeting assistant</strong><span>Practice a difficult response.</span></button>
+              <button class="quick-tile" data-jump="culture"><strong>Cultural context</strong><span>Adapt a request across regions.</span></button>
+              <button class="quick-tile" data-jump="persona"><strong>TonePersona</strong><span>Compare rewrites by audience.</span></button>
             </div>
           </div>
         </section>
@@ -97,7 +109,7 @@
           <div class="grid-2">
             <div class="card">
               <div class="card-head">
-                <h3>Message Input (Detect &amp; Protect)</h3>
+                <h3>Your message</h3>
                 <div class="row-gap">
                   <select id="analyzer-culture" aria-label="Cultural Context"></select>
                   <select id="analyzer-persona" aria-label="TonePersona"></select>
@@ -107,19 +119,19 @@
               <div class="row-between mt-12">
                 <div class="row-gap">
                   <button class="btn btn-primary" id="analyzer-run">Analyze Message</button>
-                  <button class="btn btn-ghost" id="analyzer-sample">Load Risky Sample</button>
+                  <button class="btn btn-ghost" id="analyzer-sample">Try an example</button>
                 </div>
-                <span class="muted" id="analyzer-engine-note">Simulated Rule-Based Engine</span>
+                <span class="muted" id="analyzer-engine-note">Rule-based demo</span>
               </div>
               <div class="mt-16">
-                <h4>Highlighted Problematic Phrases</h4>
+                <h4>Phrases to review</h4>
                 <div id="analyzer-highlights" class="highlight-box">Enter text and click Analyze Message.</div>
               </div>
             </div>
 
             <div class="card">
               <div class="card-head">
-                <h3>Detection &amp; Risk Assessment</h3>
+                <h3>Tone report</h3>
                 <span id="analyzer-risk-badge" class="badge">Ready</span>
               </div>
               <div class="metrics-row">
@@ -129,11 +141,11 @@
                 <div class="mini-stat"><span>Formality</span><strong id="analyzer-formality">—</strong></div>
               </div>
               <div class="mt-12">
-                <h4>Detected Issues &amp; Explanations</h4>
+                <h4>What to consider</h4>
                 <ul id="analyzer-explanations" class="bullet-list"></ul>
               </div>
               <div class="mt-12">
-                <h4>Suggested Rewrites</h4>
+                <h4>Suggested rewrites</h4>
                 <div class="tabs" id="rewrite-tabs">
                   <button class="tab active" data-mode="Professional">Professional</button>
                   <button class="tab" data-mode="Friendly">Friendly</button>
@@ -160,7 +172,7 @@
           <div class="grid-2 mt-12">
             <div class="card">
               <div class="card-head">
-                <h3>Compose Email</h3>
+                <h3>New message</h3>
                 <button class="btn btn-sm btn-ghost" id="email-load-risky">Load Professor Scenario</button>
               </div>
               <label class="field-label">Recipient
@@ -196,7 +208,7 @@
 
             <div class="card">
               <div class="card-head">
-                <h3>Simulated Sent Folder</h3>
+                <h3>Sent in this demo</h3>
                 <span class="badge">Local Simulator</span>
               </div>
               <div id="email-sent-list" class="list-stack"></div>
@@ -209,12 +221,12 @@
           <div class="grid-2">
             <div class="card">
               <div class="card-head">
-                <h3>Live Meeting Room (Demo)</h3>
+                <h3>Practice room</h3>
                 <button class="btn btn-sm btn-ghost" id="meeting-clear-btn">Clear Transcript</button>
               </div>
               <div class="participants-grid" id="meeting-participants"></div>
               <div class="mt-12">
-                <h4>Simulate Spoken Input</h4>
+                <h4>Your response</h4>
                 <div class="row-gap mt-8">
                   <select id="meeting-scenario-select"></select>
                   <button class="btn btn-ghost" id="meeting-load-scenario">Load Scenario</button>
@@ -227,14 +239,14 @@
                 <div id="meeting-mic-status" class="muted mt-4"></div>
               </div>
               <div class="mt-16">
-                <h4>Private Coaching Whisper (Non-Blocking)</h4>
+                <h4>Private coaching</h4>
                 <div id="meeting-whisper" class="whisper-box">Speak or trigger a scenario to receive private, non-interrupting coaching.</div>
               </div>
             </div>
 
             <div class="card">
               <div class="card-head">
-                <h3>Transcript &amp; Meeting Summary</h3>
+                <h3>Transcript and summary</h3>
                 <span id="meeting-avg-risk" class="badge">Avg Risk: 0</span>
               </div>
               <div id="meeting-transcript" class="transcript-list"></div>
@@ -255,7 +267,7 @@
               <div class="culture-pills" id="culture-pills"></div>
               <div id="culture-details" class="mt-16"></div>
               <div class="mt-16 override-box">
-                <h4>Individual Preference Override</h4>
+                <h4>Personal preferences</h4>
                 <div class="grid-2 mt-8">
                   <label class="field-label">Directness
                     <select id="override-directness">
@@ -314,7 +326,7 @@
 
             <div class="card">
               <div class="card-head">
-                <h3>Compare Adaptive Rewrites Across Roles</h3>
+                <h3>Compare by audience</h3>
               </div>
               <textarea id="persona-compare-input" rows="3">You clearly didn't understand the instructions. Fix this immediately.</textarea>
               <button class="btn btn-primary mt-8" id="persona-compare-btn">Compare All Personas</button>
@@ -346,11 +358,11 @@
         <section class="view" id="view-analytics">
           <div class="grid-2">
             <div class="card">
-              <div class="card-head"><h3>Detected Communication Mistakes</h3><span class="muted">Live session counts</span></div>
+              <div class="card-head"><h3>Common issues</h3><span class="muted">Sample + live counts</span></div>
               <div id="analytics-mistakes-chart" class="chart-box"></div>
             </div>
             <div class="card">
-              <div class="card-head"><h3>Score Improvement History</h3><span class="muted">Live session trajectory</span></div>
+              <div class="card-head"><h3>Score history</h3><span class="muted">Higher is better</span></div>
               <div id="analytics-history-chart" class="chart-box"></div>
             </div>
           </div>
@@ -360,7 +372,7 @@
         <section class="view" id="view-settings">
           <div class="grid-2">
             <div class="card">
-              <div class="card-head"><h3>Demo Environment &amp; Controls</h3></div>
+              <div class="card-head"><h3>Demo controls</h3></div>
               <div id="settings-health" class="list-stack"></div>
               <div class="row-gap mt-16">
                 <button class="btn btn-warn" id="reset-demo-btn">Reset Demo State</button>
@@ -383,7 +395,7 @@
         <section class="view" id="view-architecture">
           <div class="card">
             <div class="card-head">
-              <h3>Interactive Processing Pipeline</h3>
+              <h3>How a message is analyzed</h3>
               <button class="btn btn-sm btn-primary" id="arch-trigger-btn">Run Live Trace</button>
             </div>
             <div class="pipeline-flow" id="pipeline-flow"></div>

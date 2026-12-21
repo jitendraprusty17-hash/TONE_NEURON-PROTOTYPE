@@ -52,6 +52,11 @@ def analyze_text(payload: AnalyzeRequest) -> dict:
         # Update score gently based on risk
         delta = 1 if result["risk_level"] == "low" else (-1 if result["risk_level"] == "high" else 0)
         coach["score"] = max(40, min(100, coach.get("score", 74) + delta))
+        coach["history"] = (coach.get("history", []) + [{
+            "label": f"{result['risk_level'].title()} risk scan ({result['risk_score']}/100 risk)",
+            "score": coach["score"],
+            "timestamp": now_iso(),
+        }])[-15:]
 
         state["analyses"] = (
             [
@@ -110,12 +115,13 @@ def record_protect_decision(payload: ProtectDecisionRequest) -> dict:
         coach["rewrites_applied"] = coach.get("rewrites_applied", 0) + 1
         coach["xp"] = coach.get("xp", 120) + 15
         coach["score"] = min(100, coach.get("score", 74) + 2)
-        if payload.risk_level in ("medium", "high"):
+        if payload.risk_level == "high":
             coach["high_risk_prevented"] = coach.get("high_risk_prevented", 0) + 1
         emit_mascot_update(state, "celebrating", "Awesome! Rewrite applied (+15 XP).", "low")
     elif payload.decision == "cancel":
-        if payload.risk_level in ("medium", "high"):
+        if payload.risk_level == "high":
             coach["high_risk_prevented"] = coach.get("high_risk_prevented", 0) + 1
+        if payload.risk_level in ("medium", "high"):
             coach["xp"] = coach.get("xp", 120) + 10
         emit_mascot_update(state, "thinking", "Good pause. Take a moment to refine your message.", "low")
     elif payload.decision == "edit_manual":

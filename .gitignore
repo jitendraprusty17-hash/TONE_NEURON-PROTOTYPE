@@ -1,3 +1,6 @@
 .tools/node_modules/
 .tools/*.png
 .tools/*.wav
+.tools/test-*/
+__pycache__/
+*.pid

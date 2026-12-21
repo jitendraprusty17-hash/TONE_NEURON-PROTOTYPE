@@ -2,7 +2,7 @@
 const API = '';
 const state = {
   view: 'overview',
-  theme: localStorage.getItem('tn_theme') || 'dark',
+  theme: localStorage.getItem('tn_studio_theme') || 'light',
   token: localStorage.getItem('tn_demo_token') || '',
   user: null,
   analysis: null,
@@ -46,29 +46,66 @@ async function api(path, opts = {}) {
 }
 
 /* Theme & Navigation */
+const symbols = {
+  overview: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  analyzer: 'M3 10V5a2 2 0 0 1 2-2h5m4 0h5a2 2 0 0 1 2 2v5M3 14v5a2 2 0 0 0 2 2h5m4 0h5a2 2 0 0 0 2-2v-5M6 12h3l2-4 2 8 2-4h3',
+  email: 'M3 5h18v14H3z M3 6l9 7 9-7',
+  meeting: 'M3 6h12v12H3z M15 10l6-4v12l-6-4',
+  culture: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20',
+  persona: 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 6 0 0 1 16 0',
+  coach: 'M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1z M12 6v15',
+  analytics: 'M3 3v18h18 M8 16v-5m5 5V5m5 11V8',
+  settings: 'M3 6h4m4 0h10M3 12h11m4 0h3M3 18h4m4 0h10 M7 4h4v4H7zM14 10h4v4h-4zM7 16h4v4H7z',
+  architecture: 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6z M12 8v4M6 16v-4h12v4',
+  presentation: 'M3 4h18v13H3z M12 17v4M8 21h8M10 8l5 2.5-5 2.5z',
+  voice: 'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0z M5 10v1a7 7 0 0 0 14 0v-1M12 18v4',
+  playground: 'M3 5h18v12H9l-6 4z M7 10h10m-10 3h6',
+  protect: 'M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 12l3 3 5-6',
+  score: 'M3 18a10 10 0 1 1 18 0z M12 14l5-6',
+  streak: 'M14 2L4 14h7l-1 8 10-12h-7z'
+};
+
+function addIcon(element, name) {
+  element.insertAdjacentHTML('afterbegin', `<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="${symbols[name]}"/></svg>`);
+}
+
+function styleMetrics(group, icons) {
+  $$(group + ' .kpi-card').forEach((card, index) => addIcon(card, icons[index]));
+}
+
 function applyTheme(theme) {
   state.theme = theme;
   document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('tn_theme', theme);
-  $('#theme-toggle').textContent = `Theme: ${theme === 'dark' ? 'Dark' : 'Light'}`;
+  localStorage.setItem('tn_studio_theme', theme);
+  $('#theme-toggle').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
 }
 
 const VIEW_TITLES = {
   overview: 'Overview',
-  analyzer: 'Communication Analyzer',
-  email: 'Email Assistant (Local Simulator)',
-  meeting: 'Online Meeting Assistant',
-  culture: 'Cross-Cultural Intelligence',
-  persona: 'TonePersona — Adaptive Communication',
-  coach: 'Communication Coach',
-  analytics: 'Analytics & Insights',
-  settings: 'Settings & Demo Control',
-  architecture: 'Interactive System Architecture',
-  presentation: 'Faculty Presentation Mode',
+  analyzer: 'Tone analyzer',
+  email: 'Email assistant',
+  meeting: 'Meeting assistant',
+  culture: 'Cultural context',
+  persona: 'TonePersona',
+  coach: 'Coaching',
+  analytics: 'Analytics',
+  settings: 'Settings',
+  architecture: 'How it works',
+  presentation: 'Presentation',
 };
 
 function switchView(view) {
   state.view = view;
+  const mobileMenu = $('#mobile-menu');
+  if (mobileMenu.getAttribute('aria-expanded') === 'true') {
+    mobileMenu.setAttribute('aria-expanded', 'false');
+    mobileMenu.focus();
+  }
+  window.scrollTo(0, 0);
+  for (const button of $$('.nav-item')) {
+    if (button.dataset.view === view) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  }
   $$('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${view}`));
   $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
   $('#page-title').textContent = VIEW_TITLES[view] || 'Tone Neuron';
@@ -116,14 +153,15 @@ async function toggleDemoAuth() {
     state.token = '';
     state.user = null;
     localStorage.removeItem('tn_demo_token');
-    $('#auth-btn').textContent = 'Demo Sign-In';
+    $('#auth-btn').textContent = 'Demo sign-in';
     toast('Signed out of demo account.');
   } else {
     const res = await api('/api/v1/auth/demo-login', { method: 'POST', body: JSON.stringify({}) });
     state.token = res.access_token;
     state.user = res.user;
     localStorage.setItem('tn_demo_token', state.token);
-    $('#auth-btn').textContent = `${res.user.name} (Sign out)`;
+    $('#auth-btn').textContent = 'Sign out';
+    $('#auth-btn').title = res.user.name;
     toast(`Signed in as ${res.user.email}`);
   }
   if (state.view === 'settings') loadSettings();
@@ -133,6 +171,13 @@ async function toggleDemoAuth() {
 function renderLineChart(container, history) {
   if (!history || !history.length) {
     container.innerHTML = '<span class="muted">No history yet.</span>';
+    return;
+  }
+  if (history.length === 1) {
+    container.innerHTML = `<div class="baseline">
+      <div class="score-ring" style="--score:${Number(history[0].score)}%"><strong>${esc(history[0].score)}</strong></div>
+      <div><b>Starting score</b><p class="muted">Review a draft to track your progress.</p></div>
+    </div>`;
     return;
   }
   const w = 440, h = 160, pad = 24;
@@ -172,17 +217,18 @@ async function loadOverview() {
   const [ov, coach] = await Promise.all([api('/api/v1/demo/overview'), api('/api/v1/coach/dashboard')]);
   updateMascotBanner(ov.mascot);
   $('#overview-kpis').innerHTML = `
-    <div class="kpi-card"><div class="kpi-label">Communication Score</div><div class="kpi-value">${coach.score}/100</div></div>
-    <div class="kpi-card"><div class="kpi-label">Messages Analyzed</div><div class="kpi-value">${coach.messages_analyzed}</div></div>
-    <div class="kpi-card"><div class="kpi-label">High-Risk Prevented</div><div class="kpi-value">${coach.high_risk_prevented}</div></div>
-    <div class="kpi-card"><div class="kpi-label">Coach XP &amp; Streak</div><div class="kpi-value">${coach.xp} XP · ${coach.streak_days}d</div></div>`;
+    <div class="kpi-card"><div class="kpi-label">Communication score</div><div class="kpi-value">${coach.score}<small> / 100</small></div></div>
+    <div class="kpi-card"><div class="kpi-label">Messages analyzed</div><div class="kpi-value">${coach.messages_analyzed}</div></div>
+    <div class="kpi-card"><div class="kpi-label">High-risk sends stopped</div><div class="kpi-value">${coach.high_risk_prevented}</div></div>
+    <div class="kpi-card"><div class="kpi-label">XP and streak</div><div class="kpi-value">${coach.xp} XP · ${coach.streak_days}d</div></div>`;
+  styleMetrics('#overview-kpis', ['score','playground','protect','streak']);
   renderLineChart($('#overview-chart'), coach.history);
   $('#overview-recent').innerHTML = ov.recent_analyses.length
     ? ov.recent_analyses.map((a) => `<div class="list-item"><div class="row-between"><strong>${esc(a.tone)}</strong><span class="badge badge-${a.risk_level}">${a.risk_level.toUpperCase()} (${a.risk_score})</span></div><div class="muted mt-4">${esc(a.text)}</div></div>`).join('')
-    : '<div class="muted">No messages analyzed yet. Try the Communication Analyzer or Faculty Demo!</div>';
+    : '<div class="empty"><b>Ready for your first draft?</b><p class="muted">Analyze a message to see its tone and risk level here.</p></div>';
 }
 
-/* 2. Communication Analyzer */
+/* 2. Tone analyzer */
 function renderHighlights(text, hits) {
   if (!hits || !hits.length) return esc(text);
   let out = '', cur = 0;
@@ -390,10 +436,11 @@ async function comparePersonas() {
 async function loadCoach() {
   const d = await api('/api/v1/coach/dashboard');
   $('#coach-kpis').innerHTML = `
-    <div class="kpi-card"><div class="kpi-label">Communication Score</div><div class="kpi-value">${d.score}/100</div></div>
+    <div class="kpi-card"><div class="kpi-label">Communication score</div><div class="kpi-value">${d.score}/100</div></div>
     <div class="kpi-card"><div class="kpi-label">XP Earned</div><div class="kpi-value">${d.xp} XP</div></div>
     <div class="kpi-card"><div class="kpi-label">Learning Streak</div><div class="kpi-value">${d.streak_days} Days</div></div>
     <div class="kpi-card"><div class="kpi-label">Rewrites Applied</div><div class="kpi-value">${d.rewrites_applied}</div></div>`;
+  styleMetrics('#coach-kpis', ['score','streak','analytics','analyzer']);
   $('#coach-recommendations').innerHTML = d.recommendations.map((r) => `<li>${esc(r)}</li>`).join('');
   $('#coach-tips').innerHTML = d.daily_tips.map((t) => `<li>${esc(t)}</li>`).join('');
   $('#coach-lessons').innerHTML = d.cultural_lessons.map((l) => `<div class="list-item row-between"><span>${esc(l.title)}</span><span class="badge">${esc(l.region)} · ${esc(l.duration)}</span></div>`).join('');
@@ -422,7 +469,7 @@ async function loadAnalytics() {
 async function loadSettings() {
   const h = await api('/api/v1/demo/health');
   $('#settings-health').innerHTML = Object.entries(h).map(([k, v]) => `<div class="list-item row-between"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('');
-  $('#settings-auth-status').textContent = state.user ? `Signed in as ${state.user.name} (${state.user.email})` : 'Not signed in (click Demo Sign-In in top bar).';
+  $('#settings-auth-status').textContent = state.user ? `Signed in as ${state.user.name} (${state.user.email})` : 'Not signed in (click Demo sign-in in top bar).';
 }
 
 /* Architecture */
@@ -485,6 +532,17 @@ function populateSelectors() {
 /* Wire Events */
 document.addEventListener('DOMContentLoaded', async () => {
   applyTheme(state.theme);
+  const menu = $('#mobile-menu');
+  menu.onclick = () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      menu.setAttribute('aria-expanded', 'false');
+      menu.focus();
+    }
+  });
+  for (const item of $$('.nav-item, .quick-tile')) addIcon(item, item.dataset.view || item.dataset.jump);
+  for (const link of $$('.studio-link')) addIcon(link, link.hash === '#voice' ? 'voice' : 'playground');
+  $('.nav-item.active').setAttribute('aria-current', 'page');
   $$('.nav-item').forEach((b) => b.onclick = () => switchView(b.dataset.view));
   $$('[data-jump]').forEach((b) => b.onclick = () => switchView(b.dataset.jump));
   $('#theme-toggle').onclick = () => applyTheme(state.theme === 'dark' ? 'light' : 'dark');
@@ -508,6 +566,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('#email-body').value = 'Your work is terrible. Fix it immediately.';
   };
   $('#email-analyze-btn').onclick = async () => {
+    if (!$('#email-body').value.trim()) return toast('Write an email first.');
     const r = await api('/api/v1/analyze', { method: 'POST', body: JSON.stringify({ text: $('#email-body').value, channel: 'email_simulator' }) });
     toast(`Tone: ${r.tone_classification} (${r.risk_level.toUpperCase()} ${r.risk_score}/100)`);
   };
@@ -530,6 +589,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     toast('Cultural settings saved!');
   };
   $('#culture-test-btn').onclick = async () => {
+    if (!$('#culture-test-input').value.trim()) return toast('Enter a message to compare.');
     const r = await api('/api/v1/analyze', { method: 'POST', body: JSON.stringify({ text: $('#culture-test-input').value, culture: state.activeCulture, channel: 'culture' }) });
     $('#culture-test-output').textContent = r.persona_adaptation?.adapted_message || r.rewrites.Professional;
   };

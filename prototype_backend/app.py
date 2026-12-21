@@ -44,6 +44,8 @@ def root_health() -> dict:
 
 if FRONTEND_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
+    app.mount("/studio", StaticFiles(directory=str(BASE_DIR / "frontend"), html=True), name="studio")
+    app.mount("/shared", StaticFiles(directory=str(BASE_DIR / "shared")), name="shared")
 
 
 @app.get("/")

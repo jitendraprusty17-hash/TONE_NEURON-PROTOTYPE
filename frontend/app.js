@@ -6,6 +6,10 @@ const copy = $('#copy')
 const choices = document.querySelectorAll('.modes button')
 let mode = 'Friendly'
 const endpoint = document.querySelector('meta[name="coach-api"]')?.content
+for (const link of document.querySelectorAll('[data-dashboard]')) {
+  if (!location.pathname.startsWith('/studio/')) link.href = 'http://127.0.0.1:8000/'
+  if (location.protocol === 'file:') link.remove()
+}
 const review = $('#review-button')
 let copyTimer
 let pending

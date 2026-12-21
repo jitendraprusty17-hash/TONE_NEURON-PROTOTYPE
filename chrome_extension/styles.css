@@ -1,21 +1,21 @@
 .tn-banner {
   margin-top: 8px;
   padding: 8px 12px;
-  border-radius: 8px;
-  background: #121a2e;
-  color: #eef2ff;
-  border: 1px solid #4f8cff;
+  border-radius: 16px;
+  background: #f0f6fc;
+  color: #142b46;
+  border: 1px solid #142b46;
   font-family: system-ui, sans-serif;
   font-size: 12.5px;
 }
-.tn-banner[data-risk="high"] { border-color: #ef4444; }
-.tn-banner[data-risk="medium"] { border-color: #f59e0b; }
-.tn-suggest { margin: 4px 0; color: #cbd5e1; }
+.tn-banner[data-risk="high"] { border-color: #b43838; }
+.tn-banner[data-risk="medium"] { border-color: #9a5718; }
+.tn-suggest { margin: 4px 0; color: #364f69; }
 .tn-apply {
-  background: #4f8cff;
+  background: #142b46;
   color: #fff;
   border: none;
-  border-radius: 6px;
+  border-radius: 24px;
   padding: 4px 10px;
   cursor: pointer;
 }

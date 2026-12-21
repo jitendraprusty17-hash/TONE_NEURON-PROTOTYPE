@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 from pathlib import Path
 from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "prototype_data"
+DATA_DIR = Path(os.getenv("TONE_DEMO_DATA", BASE_DIR / "prototype_data"))
 STATE_FILE = DATA_DIR / "session_state.json"
+_state_lock = threading.RLock()
 
 DEMO_MODE: bool = os.getenv("DEMO_MODE", "true").lower() in {"1", "true", "yes", "on"}
 BACKEND_HOST: str = os.getenv("PROTOTYPE_HOST", "127.0.0.1")
@@ -128,27 +130,23 @@ def default_state() -> dict[str, Any]:
 
 def load_state() -> dict[str, Any]:
     """Load persisted demo state from disk, or initialize defaults."""
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    if not STATE_FILE.exists():
-        state = default_state()
-        save_state(state)
-        return state
-    try:
-        with STATE_FILE.open("r", encoding="utf-8") as fh:
-            return json.load(fh)
-    except (json.JSONDecodeError, OSError):
-        state = default_state()
-        save_state(state)
-        return state
+    # Windows blocks replacement while another request has the file open.
+    with _state_lock:
+        try:
+            with STATE_FILE.open("r", encoding="utf-8") as fh:
+                return json.load(fh)
+        except (FileNotFoundError, json.JSONDecodeError):
+            return reset_state()
 
 
 def save_state(state: dict[str, Any]) -> None:
     """Persist demo state safely to disk."""
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    tmp_file = STATE_FILE.with_suffix(".tmp")
-    with tmp_file.open("w", encoding="utf-8") as fh:
-        json.dump(state, fh, indent=2, ensure_ascii=False)
-    tmp_file.replace(STATE_FILE)
+    with _state_lock:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        tmp_file = STATE_FILE.with_suffix(".tmp")
+        with tmp_file.open("w", encoding="utf-8") as fh:
+            json.dump(state, fh, indent=2, ensure_ascii=False)
+        tmp_file.replace(STATE_FILE)
 
 
 def reset_state() -> dict[str, Any]:

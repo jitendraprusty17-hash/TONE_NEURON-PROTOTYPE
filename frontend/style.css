@@ -241,3 +241,17 @@ dialog .pill{margin-top:10px;font-size:16px}
   :root{scroll-behavior:auto}
   *,*:after{transition:none!important;animation:none!important}
 }
+
+.links{display:flex;align-items:center;gap:20px;font-size:15px;font-weight:550}
+#voice-stage .portrait{width:97%;transition:rotate .35s,scale .24s}
+#voice-stage[data-mood="Soft"] .portrait{rotate:-3deg}
+#voice-stage[data-mood="Surprised"] .portrait{scale:1.045}
+@media(max-width:970px){nav{display:none}}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+  #voice-stage .portrait{width:clamp(164px,31svh,266px)}
+  .intro .pill{padding:0 1.1em}
+  .links{gap:15px;flex-wrap:wrap;margin-top:16px;font-size:14px}
+  .links .back{margin:0;font-size:14px}
+}
+@media(max-width:365px){.intro .pill{padding:0 .72em}}
+

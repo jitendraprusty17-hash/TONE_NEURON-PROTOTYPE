@@ -90,8 +90,13 @@ def get_coach_dashboard() -> dict:
     if not recommendations:
         recommendations.append("Great momentum! Try a cross-cultural exercise to earn +25 XP.")
 
+    # Older sessions only logged decisions, even when scans changed the score.
+    history = coach.get("history", []).copy()
+    score = coach.get("score", 74)
+    if not history or history[-1]["score"] != score:
+        history.append({"label": "Saved score", "score": score, "timestamp": None})
     return {
-        "score": coach.get("score", 74),
+        "score": score,
         "xp": coach.get("xp", 120),
         "streak_days": coach.get("streak_days", 5),
         "messages_analyzed": coach.get("messages_analyzed", 0),
@@ -102,7 +107,7 @@ def get_coach_dashboard() -> dict:
         "recommendations": recommendations,
         "exercises": EXERCISES,
         "completed_exercises": coach.get("completed_exercises", []),
-        "history": coach.get("history", []),
+        "history": history[-15:],
         "cultural_lessons": CULTURAL_LESSONS,
         "recent_analyses": state.get("analyses", [])[:8],
     }

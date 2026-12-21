@@ -22,6 +22,7 @@
       <header>
         <a class="brand" href="#home"><img src="assets/mark.svg" width="39" height="35" alt="">Tone Neuron<sup>™</sup></a>
         <nav aria-label="Primary">
+          <a data-dashboard href="/">Dashboard</a>
           <a href="#demo">Playground</a>
           <button data-open="how">How it works</button>
           <button data-open="examples">Examples</button>
@@ -92,7 +93,7 @@
       <div class="workspace">
         <div class="demo-head">
           <div><div class="label">Tone playground</div><h2 id="demo-title">How does it <em>sound?</em></h2></div>
-          <a href="#home" class="back">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <div class="links"><button data-open="voice">Voice demo</button><a data-dashboard href="/">Dashboard</a><a href="#home" class="back">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </div>
         <div class="editor">
           <div class="draft">
@@ -141,6 +142,7 @@
     <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
     <h2 id="panel-title"></h2>
     <div id="menu" hidden>
+      <a data-dashboard href="/">Dashboard</a>
       <button data-open="voice">Voice demo</button>
       <button data-open="account" id="profile">Demo sign-in</button>
       <a href="#demo">Playground</a><button data-open="how">How it works</button>
