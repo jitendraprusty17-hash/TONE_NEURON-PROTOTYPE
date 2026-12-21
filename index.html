@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#afcfee">
+  <title>Tone Neuron — Your communication coach</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="coach.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <main>
+    <section id="home" aria-label="Tone Neuron">
+      <header>
+        <a class="brand" href="#home"><img src="assets/mark.svg" width="39" height="35" alt="">Tone Neuron<sup>™</sup></a>
+        <nav aria-label="Primary">
+          <a href="#demo">Playground</a>
+          <button data-open="how">How it works</button>
+          <button data-open="examples">Examples</button>
+          <button data-open="about">About</button>
+        </nav>
+        <button class="menu" aria-label="Open menu" data-open="menu" aria-haspopup="dialog"><span></span><span></span></button>
+      </header>
+      <div class="intro">
+        <h1>Words that<br><em>sound</em> like you.</h1>
+        <p>Check how your message comes across and find the right tone before you hit send.</p>
+        <div class="actions">
+          <a href="#demo" class="pill primary">Try the demo <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="pill" data-open="how">How it works</button>
+        </div>
+      </div>
+
+      <div class="portrait" role="img" aria-label="Neuro, a felt boy in a soft blue sweater, resting his chin on his sleeves">
+        <img src="assets/neuro.png" alt="" width="1122" height="1402" fetchpriority="high" draggable="false">
+        <svg id="eyes" viewBox="0 0 1122 1402" aria-hidden="true">
+          <defs>
+            <radialGradient id="wool" cx=".48" cy=".35" r=".65">
+              <stop stop-color="#fdf6f1"/><stop offset=".72" stop-color="#f4e6df"/><stop offset="1" stop-color="#e7cabb"/>
+            </radialGradient>
+            <clipPath id="lid-mask"><path id="shutters" fill-rule="evenodd" clip-rule="evenodd"/></clipPath>
+            <clipPath id="sockets">
+              <ellipse cx="457" cy="487" rx="67" ry="60"/>
+              <ellipse cx="677" cy="472" rx="63" ry="62"/>
+            </clipPath>
+            <clipPath id="left"><path d="M399 499C396 470 418 441 450 439C486 436 520 455 519 492C519 523 491 541 451 542C419 543 400 527 399 499Z"/></clipPath>
+            <clipPath id="right"><path d="M619 474C619 444 638 422 669 422C700 421 734 444 734 478C734 512 707 528 673 527C643 527 619 510 619 474Z"/></clipPath>
+            <clipPath id="iris"><ellipse rx="31" ry="37.5"/></clipPath>
+            <g id="pupil" clip-path="url(#iris)">
+              <image href="assets/neuro.png" x="-673.5" y="-479.5" width="1122" height="1402"/>
+            </g>
+          </defs>
+          <g clip-path="url(#left)">
+            <ellipse cx="459" cy="490" rx="62" ry="54" fill="url(#wool)"/>
+            <use href="#pupil" class="pupil" x="457" y="489"/>
+          </g>
+          <g clip-path="url(#right)">
+            <ellipse cx="677" cy="474" rx="60" ry="54" fill="url(#wool)"/>
+            <use href="#pupil" class="pupil" x="674" y="475"/>
+          </g>
+          <g id="blink" visibility="hidden" clip-path="url(#sockets)">
+            <g clip-path="url(#lid-mask)">
+              <image href="assets/neuro.png" width="1122" height="1402" transform="translate(457 487) scale(1.55) translate(-563 -443)"/>
+              <image href="assets/neuro.png" width="1122" height="1402" transform="translate(677 472) scale(1.55) translate(-563 -443)" clip-path="inset(0 0 0 518px)"/>
+            </g>
+            <path id="lashes" fill="none" stroke="#66341f" stroke-linecap="round" stroke-width="7"/>
+          </g>
+        </svg>
+      </div>
+      <div class="footline">
+        <span>© Tone Neuron 2026</span>
+        <a href="#demo">Scroll to explore <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="workspace">
+        <div class="demo-head">
+          <div><div class="label">Tone playground</div><h2 id="demo-title">How does it <em>sound?</em></h2></div>
+          <a href="#home" class="back">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="editor">
+          <div class="draft">
+            <div class="row">
+              <label for="message">Your message</label>
+              <button id="clear">Clear</button>
+            </div>
+            <textarea id="message" maxlength="1000" placeholder="Write or paste your message here…" aria-describedby="privacy"></textarea>
+            <div class="row small"><button data-open="examples">Try an example <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></button><span id="count"></span></div>
+            <div class="feedback" aria-live="polite">
+              <strong id="tone"></strong>
+              <p id="tip"></p>
+            </div>
+          </div>
+          <div class="rewrite">
+            <h3>Rewrite as</h3>
+            <div class="modes" role="group" aria-label="Rewrite style">
+              <button aria-pressed="true">Friendly</button>
+              <button aria-pressed="false">Professional</button>
+              <button aria-pressed="false">Direct</button>
+            </div>
+            <p id="result" aria-live="polite"></p>
+            <button id="copy" class="pill primary"><svg class="icon" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy rewrite</span></button>
+          </div>
+        </div>
+        <p id="privacy">This demo uses local rules and sample rewrites. Your text stays in this tab.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    <h2 id="panel-title"></h2>
+    <div id="menu" hidden>
+      <a href="#demo">Playground</a><button data-open="how">How it works</button>
+      <button data-open="examples">Examples</button><button data-open="about">About</button>
+    </div>
+    <div id="examples" hidden></div>
+    <div id="how" hidden>
+      <ol>
+        <li><strong>Write a message.</strong> Paste a draft or pick an example from a work or personal conversation.</li>
+        <li><strong>Check the tone.</strong> As you type, Neuro points out words and punctuation that could change how it reads.</li>
+        <li><strong>Try another voice.</strong> Compare friendly, professional and direct versions. Copy the one that fits.</li>
+      </ol>
+      <a href="#demo" class="pill primary">Try the demo <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div id="about" hidden>
+      <p>Tone Neuron is a communication coach. Neuro, the little guy in blue, helps you hear how a message might sound to the person reading it.</p>
+      <p>This prototype runs in your browser. It uses examples and simple language rules, so check the meaning of a rewrite before you use it.</p>
+      <button class="pill primary" data-open="examples">See examples <svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
