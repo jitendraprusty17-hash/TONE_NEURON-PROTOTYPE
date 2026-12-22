@@ -173,26 +173,44 @@ function renderLineChart(container, history) {
     container.innerHTML = '<span class="muted">No history yet.</span>';
     return;
   }
-  if (history.length === 1) {
-    container.innerHTML = `<div class="baseline">
-      <div class="score-ring" style="--score:${Number(history[0].score)}%"><strong>${esc(history[0].score)}</strong></div>
-      <div><b>Starting score</b><p class="muted">Review a draft to track your progress.</p></div>
-    </div>`;
-    return;
-  }
-  const w = 440, h = 160, pad = 24;
-  const pts = history.map((item, i) => {
-    const x = history.length === 1 ? w / 2 : pad + (i * (w - pad * 2)) / (history.length - 1);
-    const y = h - pad - ((item.score - 40) / 60) * (h - pad * 2);
-    return { x, y, ...item };
-  });
-  const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  // Sample points give first-time visitors context without affecting session stats.
+  const samples = [58, 63, 61, 68, 66, 71].map(score => ({score, label: 'Sample score', sample: true}));
+  const points = [...samples, ...history].slice(-7);
+  const firstLive = points.findIndex(p => !p.sample);
+  const scores = points.map(p => p.score);
+  const top = Math.min(100, Math.ceil((Math.max(...scores) + 2) / 5) * 5);
+  const step = Math.ceil((top - Math.min(...scores) + 2) / 20) * 5;
+  const y = score => (top - score) * 25 / step;
+  const x = i => i * 100 / 6;
+  const coords = points.map((p,i) => `${x(i)},${y(p.score)}`);
+  const gradient = container.id + '-fill';
   container.innerHTML = `
-    <svg viewBox="0 0 ${w} ${h}" width="100%" height="170" role="img" aria-label="Score history chart">
-      <polyline fill="none" stroke="var(--primary)" stroke-width="3" points="${poly}" />
-      ${pts.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="var(--primary)"><title>${esc(p.label)}: ${p.score}</title></circle>`).join('')}
-      <text x="${pad}" y="14" fill="var(--muted)" font-size="11">Score (40-100)</text>
-    </svg>`;
+    <div class="trend">
+      <div class="plot">
+        ${[0,1,2,3,4].map(i => `<div class="tick" style="top:${25*i}%"><span>${top-step*i}</span></div>`).join('')}
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="${gradient}" x2="0" y2="1">
+            <stop stop-color="#589ce7" stop-opacity=".36"/><stop offset="1" stop-color="#589ce7" stop-opacity=".03"/>
+          </linearGradient></defs>
+          <polygon points="0,100 ${coords.join(' ')} 100,100" fill="url(#${gradient})"/>
+          <polyline points="${coords.slice(0,firstLive+1).join(' ')}" stroke="#659ad1" stroke-dasharray="5 5"/>
+          <polyline points="${coords.slice(firstLive).join(' ')}" stroke="var(--primary)"/>
+        </svg>
+        ${points.map((p,i) => `<button type="button" class="dot${p.sample?' sample':''}" style="left:${x(i)}%;top:${y(p.score)}%" aria-label="${esc(p.label)}, score ${p.score}"><b>${p.score}</b></button>`).join('')}
+      </div>
+      <div class="row-between"><span>${firstLive?'Dashed · Sample history':'Last 7 scores'}</span><strong>Now · ${scores[6]}/100</strong></div>
+      <output></output>
+    </div>`;
+  function inspect(i) {
+    const delta = scores[i] - scores[i-1];
+    const change = i > firstLive ? ` (${delta > 0 ? '+' : ''}${delta} ${Math.abs(delta) === 1 ? 'pt' : 'pts'})` : '';
+    container.querySelector('output').textContent = `${points[i].label} · ${scores[i]}/100${change}`;
+  }
+  container.querySelectorAll('.dot').forEach((button,i) => {
+    button.onfocus = button.onclick = button.onmouseenter = () => inspect(i);
+    button.onblur = button.onmouseleave = () => inspect(6);
+  });
+  inspect(6);
 }
 
 function renderBarChart(container, items) {

@@ -62,6 +62,24 @@ def test_detect_and_protect_high_risk_message():
     assert mascot["state"] == "warning"
 
 
+def test_score_history_tracks_scans_and_rewrites():
+    text = "Your work is terrible. Fix it immediately."
+    result = client.post("/api/v1/analyze", json={"text": text}).json()
+    rewrite = result["rewrites"]["Professional"]
+    coach = client.get("/api/v1/coach/dashboard").json()
+    assert coach["history"][-1]["score"] == coach["score"] == 73
+    response = client.post("/api/v1/protect/decision", json={
+        "original_text": text, "final_text": rewrite, "decision": "apply_rewrite",
+        "risk_level": "high", "channel": "analyzer",
+    })
+    assert response.status_code == 200
+    revised = client.post("/api/v1/analyze", json={"text": rewrite}).json()
+    assert revised["risk_score"] < result["risk_score"]
+    coach = client.get("/api/v1/coach/dashboard").json()
+    assert [p["score"] for p in coach["history"]] == [74, 73, 75, 76]
+    assert coach["score"] == 76
+
+
 def test_custom_user_input_and_sarcasm_detection():
     r = client.post(
         "/api/v1/analyze",

@@ -270,11 +270,23 @@ h4 {margin:18px 0 9px;font-size:15px}
 .kpi-value {font-size:clamp(23px,2.1vw,34px);letter-spacing:-.055em;line-height:1.2;margin-top:12px}
 .kpi-value small {font-size:.6em;color:var(--muted);font-weight:500;letter-spacing:-.025em}
 #overview-recent {max-height:215px;overflow:auto}
-.baseline,.empty,.score-ring {display:flex;align-items:center;justify-content:center}
-.baseline {gap:22px}
-.baseline p,.empty p {margin:5px 0 0;max-width:210px}
-.score-ring {background:conic-gradient(#5185b7 var(--score),var(--accent) 0);width:106px;height:106px;border-radius:100%;flex:none}
-.score-ring strong {width:90px;text-align:center;border-radius:100%;background:var(--surface);font-size:36px;line-height:90px;letter-spacing:-.05em}
+.empty {display:flex;align-items:center;justify-content:center}
+.empty p {margin:5px 0 0;max-width:210px}
+.trend {width:100%;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.trend strong {color:var(--text)}
+.trend output {display:block;margin-top:6px}
+.plot {position:relative;height:112px;margin:26px 16px 15px 36px}
+.plot svg {position:absolute;width:100%;height:100%;inset:0}
+.plot polyline {fill:none;stroke-width:2.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.plot .tick {position:absolute;width:100%;border-top:1px dashed var(--border)}
+.tick span {position:absolute;right:calc(100% + 13px);transform:translateY(-55%);font-size:11px}
+.plot .dot {position:absolute;transform:translate(-50%,-50%);background:transparent;border:none;padding:0;width:28px;height:28px;cursor:pointer;color:var(--text);font-size:12px}
+.plot .dot b,.plot .tick span {white-space:nowrap;width:max-content}
+.dot b {position:absolute;bottom:20px;left:50%;transform:translateX(-50%)}
+.plot .dot::after {content:"";display:block;margin:auto;width:10px;height:10px;border:2px solid var(--surface);border-radius:50%;background:var(--primary)}
+.plot .sample::after {background:var(--surface);border-color:#659ad1}
+.plot .dot:is(:last-child,:hover,:focus)::after {box-shadow:0 0 0 5px var(--accent)}
+.plot .sample {color:var(--muted)}
 .empty {text-align:center;min-height:154px;flex-direction:column;background:var(--surface-2);border-radius:16px}
 .quick-tile .glyph {display:block;margin-bottom:14px}
 .quick-tile,.list-item,.stage-node {border-color:transparent}
@@ -325,7 +337,6 @@ textarea {resize:vertical}
   .grid-4,.quick-grid {gap:10px}
   .kpi-card .glyph {display:none}
   .kpi-label {padding:0;font-size:12px}
-  .baseline {gap:14px}
   .card-head {gap:7px}
   .toast {left:14px;right:14px}
 }
